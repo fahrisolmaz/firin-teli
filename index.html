@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fırın Teli Seçici — Kanthal</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2a2622">
+<meta name="theme-color" content="#2e3236">
 <link rel="apple-touch-icon" href="simge-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fırın Teli">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232a2622'/%3E%3Crect x='11' y='10' width='42' height='44' rx='5' fill='none' stroke='%23efe9df' stroke-width='3.5'/%3E%3Cg fill='none' stroke='%23e0703a' stroke-width='2.6'%3E%3Cpath d='M16 22c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3Cpath d='M16 32c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3Cpath d='M16 42c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/png;base64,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">
 <style>
-:root{--bg:#f4f2ee;--card:#fff;--ink:#1f1d1a;--mut:#6d6a64;--line:#e0dcd4;--acc:#b5462b;--ok:#2f7d4a;--uy:#9a6a00;--err:#b3261e}
+:root{--bg:#eceef0;--card:#fff;--ink:#1d2024;--mut:#5f666d;--line:#d9dde1;--acc:#2e3236;--ok:#2f7d4a;--uy:#9a6a00;--err:#b3261e}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:#2a2622;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{background:#2e3236;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 header h1{font-size:18px;margin:0}
-header p{margin:2px 0 0;font-size:12px;color:#cfc8bd}
-header button{background:transparent;border:1px solid #6d655c;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+header .marka{display:flex;align-items:center;gap:12px}header .logo{height:40px;width:auto;flex:none}
+header p{margin:2px 0 0;font-size:12px;color:#c2c8ce}
+header button{background:transparent;border:1px solid #626a72;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
 .wrap{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px;align-items:start}
 @media(max-width:960px){.wrap{grid-template-columns:1fr}}
 .wrap>*{min-width:0}.tp{overflow-x:auto}
@@ -26,11 +27,11 @@ header button{background:transparent;border:1px solid #6d655c;color:#fff;border-
   .hero{grid-template-columns:1fr 1fr}.hero b{font-size:17px}.tabs button{padding:6px 9px;font-size:12px}.tp{padding:8px}
   .kat{grid-template-columns:18px 1fr 60px 26px}}
 .win{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
-.win h2{margin:0;font-size:13.5px;padding:8px 12px;background:#efe9df;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.win h2{margin:0;font-size:13.5px;padding:8px 12px;background:#e4e7ea;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .win h2 .n{background:var(--acc);color:#fff;border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px}
 .win .in{padding:8px 12px 10px}
 label{display:grid;grid-template-columns:1fr 140px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
-input,select{width:100%;padding:5px 6px;border:1px solid #c9c3b8;border-radius:5px;font:inherit;background:#fff}
+input,select{width:100%;padding:5px 6px;border:1px solid #c3c8cd;border-radius:5px;font:inherit;background:#fff}
 .hint{font-size:11.5px;color:var(--mut);margin:2px 0 4px}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
 .hero div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -42,7 +43,7 @@ table{border-collapse:collapse;width:100%}
 td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12px;color:var(--mut);font-weight:600}
 td.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.sel td{background:#fbf0e6;font-weight:600}
+tr.sel td{background:#e9edf0;font-weight:600}
 ul.oner{margin:0;padding-left:18px}
 ul.oner li{margin:4px 0}
 .err{color:var(--err);font-weight:600}.uy{color:var(--uy)}.ok{color:var(--ok)}.bil{color:var(--mut)}
@@ -51,7 +52,7 @@ svg text{font-family:system-ui,"Segoe UI",Arial,sans-serif}
 .note{font-size:12px;color:var(--mut);padding:0 12px 10px}
 .kat{display:grid;grid-template-columns:22px 1fr 74px 26px;gap:6px;align-items:center;margin:5px 0}
 .kat .no{font-size:11px;color:var(--mut);text-align:center}
-.kat button,.kbtn{border:1px solid #c9c3b8;background:#fff;border-radius:5px;cursor:pointer;font:inherit;padding:4px 8px}
+.kat button,.kbtn{border:1px solid #c3c8cd;background:#fff;border-radius:5px;cursor:pointer;font:inherit;padding:4px 8px}
 .kat button{padding:2px 0;color:var(--err)}
 .kat .ozel{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11px;color:var(--mut)}
 .kat .ozel input{padding:3px 4px;font-size:12px}
@@ -63,7 +64,7 @@ svg text{font-family:system-ui,"Segoe UI",Arial,sans-serif}
 .cmp td.v{text-align:right}
 .ktag.t1{background:#2f7d4a}.ktag.t3{background:#9a6a00}.ktag.us{background:#3a5f9e}
 details.adv{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
-details.adv>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13.5px;background:#efe9df;border-radius:10px}
+details.adv>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13.5px;background:#e4e7ea;border-radius:10px}
 details.adv[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
 details.adv .sm{display:block;font-weight:400;font-size:11.5px;color:var(--mut);margin-left:18px}
 .adv .in{padding:2px 12px 12px}
@@ -71,7 +72,7 @@ details.adv .sm{display:block;font-weight:400;font-size:11.5px;color:var(--mut);
 .badge{background:var(--acc);color:#fff;border-radius:9px;padding:0 7px;font-size:11px;margin-left:6px}
 .badge:empty{display:none}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);border-bottom:none;background:#efe9df;padding:7px 14px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-size:13px;color:var(--mut)}
+.tabs button{border:1px solid var(--line);border-bottom:none;background:#e4e7ea;padding:7px 14px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-size:13px;color:var(--mut)}
 .tabs button.on{background:var(--card);color:var(--ink);font-weight:600;position:relative;top:1px}
 .tp{display:none;background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:12px;margin-bottom:12px}
 .tp.on{display:block}
@@ -85,9 +86,9 @@ label.chk{display:flex;gap:6px;align-items:center}label.chk input{width:auto}
 .seg.hdr{font-size:11px;color:var(--mut);margin-bottom:0}
 .seg .no{font-size:11px;color:var(--mut);text-align:center}
 .seg input{padding:4px 5px}
-.seg button{border:1px solid #c9c3b8;background:#fff;border-radius:5px;cursor:pointer;color:var(--err);padding:2px 0;font:inherit}
+.seg button{border:1px solid #c3c8cd;background:#fff;border-radius:5px;cursor:pointer;color:var(--err);padding:2px 0;font:inherit}
 .win h4{font-size:11.5px;color:var(--acc);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
-.b{font-size:10.5px;padding:0 6px;border-radius:8px;color:#fff!important;margin-left:4px;white-space:nowrap}.b.ok{background:#2f7d4a}.b.kos{background:#9a6a00}.b.gen{background:#6d6a64}.b.usr{background:#3a5f9e}
+.b{font-size:10.5px;padding:0 6px;border-radius:8px;color:#fff!important;margin-left:4px;white-space:nowrap}.b.ok{background:#2f7d4a}.b.kos{background:#9a6a00}.b.gen{background:#5f666d}.b.usr{background:#3a5f9e}
 .src{display:block;font-size:10.5px;color:var(--mut)}
 td.u{color:var(--mut);font-size:12px}td.s{text-align:right}
 .pass{color:var(--ok);font-weight:600}.fail{color:var(--err);font-weight:600}
@@ -97,10 +98,10 @@ header .hb{display:flex;gap:6px;flex-wrap:wrap}
 </head>
 <body>
 <header>
-  <div>
+  <div class="marka"><img class="logo" alt="" src="data:image/png;base64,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"><div>
     <h1>Fırın Teli Seçici</h1>
     <p>Seramik · porselen · laboratuvar fırınları · Kanthal A-1 / APM / AF tel · Kanthal Handbook formülleri</p>
-  </div>
+  </div></div>
   <div class="hb">
     <button onclick="kaydet()" title="Tüm girdileri JSON dosyasına kaydet">Projeyi kaydet</button>
     <button onclick="$('dosya').click()" title="Kaydedilmiş proje dosyasını aç">Proje aç</button>
@@ -508,10 +509,10 @@ function sema(r){
   const lbl=`${f(t.RT,2)} Ω sıcak · Ø${f(t.d,2)} mm · ${f(t.L,1)} m`;
   const res=(x1,y1,x2,y2)=>{const hor=y1===y2;if(hor){const m=(x1+x2)/2;return `<line x1="${x1}" y1="${y1}" x2="${m-28}" y2="${y1}" class="w"/><rect x="${m-28}" y="${y1-8}" width="56" height="16" class="r"/><line x1="${m+28}" y1="${y1}" x2="${x2}" y2="${y2}" class="w"/>`;}
     const m=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${m-28}" class="w"/><rect x="${x1-8}" y="${m-28}" width="16" height="56" class="r"/><line x1="${x1}" y1="${m+28}" x2="${x2}" y2="${y2}" class="w"/>`;};
-  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#1f1d1a"/>`;
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#1d2024"/>`;
   const box=(x,y,w,h,txt)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="b"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11">${txt}</text>`;
   let g='',xs,names;
-  const st=`<style>.w{stroke:#1f1d1a;stroke-width:1.6;fill:none}.r{fill:#f6d9c9;stroke:#b5462b;stroke-width:1.6}.b{fill:#fff;stroke:#6d6a64;stroke-width:1.2}.pe{stroke:#2f7d4a;stroke-width:1.6;stroke-dasharray:6 3}.ct{stroke:#3a5f9e;stroke-width:1.3;fill:none}</style>`;
+  const st=`<style>.w{stroke:#1d2024;stroke-width:1.6;fill:none}.r{fill:#f6d9c9;stroke:#b5462b;stroke-width:1.6}.b{fill:#fff;stroke:#5f666d;stroke-width:1.2}.pe{stroke:#2f7d4a;stroke-width:1.6;stroke-dasharray:6 3}.ct{stroke:#3a5f9e;stroke-width:1.3;fill:none}</style>`;
   if(b.faz===1){xs=[110,210];names=b.b==='1f'?['L','N']:['L1','L2'];}else{xs=[90,170,250];names=['L1','L2','L3'];}
   xs.forEach((x,i)=>{g+=`<text x="${x}" y="22" text-anchor="middle" font-size="12" font-weight="600">${names[i]}</text><line x1="${x}" y1="28" x2="${x}" y2="60" class="w"/>`;});
   const x0=xs[0]-25,x1=xs[xs.length-1]+25;
@@ -542,7 +543,7 @@ function sema(r){
     (b.z>1?`PID ×${b.z} (TC1 üst, TC2 alt)`:'PID sıcaklık kontrolörü')+' · TC tip '+(r.Tf>1200?'S/R':'K/N'),
     (r.onoff?'K1 kontaktör bobini':'SSR / tristör tetikleme')+(b.z>1?' ×'+b.z:'')];
   adim.forEach((a,i)=>{g+=box(cx,y,230,26,a);if(i<adim.length-1)g+=`<line x1="${cx+115}" y1="${y+26}" x2="${cx+115}" y2="${y+40}" class="ct"/><path d="M${cx+111} ${y+35} L${cx+115} ${y+40} L${cx+119} ${y+35}" class="ct"/>`;y+=40;});
-  g+=`<text x="${cx}" y="${y+10}" font-size="10.5" fill="#6d6a64">Kapı açılınca veya aşırı sıcaklıkta ısıtıcı enerjisi kesilir.</text>`;
+  g+=`<text x="${cx}" y="${y+10}" font-size="10.5" fill="#5f666d">Kapı açılınca veya aşırı sıcaklıkta ısıtıcı enerjisi kesilir.</text>`;
   return `<svg viewBox="0 0 650 365" width="100%" style="max-width:820px">${st}${g}</svg>`;
 }
 
@@ -555,7 +556,7 @@ function yerSema(r){
   const Y0=[0];for(let k=0;k<3;k++)Y0.push(Y0[k]+hr[k]+(hr[k]?G:0));
   let g='';
   ids.forEach(id=>{const [cx,gr]=pos[id],x=cx*(PW+G),y0=Y0[gr],rs=by[id].sort((a,c)=>a.no-c.no);
-    g+=`<rect x="${x}" y="${y0}" width="${PW}" height="${26+rs.length*RH}" rx="6" fill="#faf8f4" stroke="#d6d0c5"/>`;
+    g+=`<rect x="${x}" y="${y0}" width="${PW}" height="${26+rs.length*RH}" rx="6" fill="#f5f6f7" stroke="#d3d8dd"/>`;
     g+=`<text x="${x+PW/2}" y="${y0+15}" text-anchor="middle" font-size="11.5" font-weight="600">${rs[0].ad.toLocaleUpperCase('tr-TR')} · ${rs.length} SIRA</text>`;
     rs.forEach((q,i)=>{const yy=y0+21+i*RH,c=CR[(q.c-1)%CR.length];
       g+=`<rect x="${x+6}" y="${yy}" width="${PW-12}" height="${RH-3}" rx="2" fill="#fff" stroke="${c}" stroke-width="1.4"/><text x="${x+PW/2}" y="${yy+9.3}" text-anchor="middle" font-size="9" fill="${c}">D${q.c} · TEL ${f(q.L*100,0)} CM / ${Math.round(q.w)} SİPİR</text>`;});
@@ -611,8 +612,9 @@ function simule(g,Tf,m,prg,Pmax){
   const segT=[],segBas=[0],hist=[],dH=Math.max(60,(isFinite(nom.top)?nom.top*3600:36000)/400);
   const akis=()=>{let fin=0,fo=0;gs.forEach(q=>{const c=q.c,n=c.length;if(!n){const x=ho*q.A0*(Tk-Ta);fin+=x;fo+=x;return;}
     c[0].T=Tk;fin+=q.G[0]*(Tk-c[1].T);fo+=q.G[n-1]*(c[n-1].T-Ta);});return [fin,fo];};
+  if(!(dt>0)||!isFinite(dt)||!isFinite(tSinir))return null;   // geçersiz girdi: benzetim yapılmaz
   while(si<prg.length){
-    if(t>tSinir){yetersiz=true;break;}
+    if(t>tSinir||adim>6e5){yetersiz=true;break;}               // adım sınırı: sayfa kilitlenmesin
     const S=prg[si];
     if(++adim%20===0)ilet();
     const [fin,fo]=akis();
@@ -639,16 +641,16 @@ function grafik(sm,Pk){
   const W=660,H=250,L=46,R=50,T=24,B=34,tm=h[h.length-1][0],Tm=Math.max(...h.map(x=>Math.max(x[1],x[2])))*1.05,Pm=Math.max(Pk,...h.map(x=>x[3]))*1.05||1;
   const X=t=>L+(W-L-R)*t/tm,YT=q=>T+(H-T-B)*(1-q/Tm),YP=p=>T+(H-T-B)*(1-p/Pm);
   const pl=(i,Y)=>h.map((x,j)=>(j?'L':'M')+X(x[0]).toFixed(1)+' '+Y(x[i]).toFixed(1)).join(' ');
-  let g=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fff" stroke="#d6d0c5"/>`;
+  let g=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fff" stroke="#d3d8dd"/>`;
   for(let q=200;q<Tm;q+=200)g+=`<line x1="${L}" y1="${YT(q)}" x2="${W-R}" y2="${YT(q)}" stroke="#eee"/><text x="${L-5}" y="${YT(q)+3}" font-size="10" text-anchor="end">${q}</text>`;
   const nx=tm/3600,sx=nx>48?8:nx>24?4:nx>12?2:1;
   for(let k=0;k*3600<=tm;k+=sx)g+=`<line x1="${X(k*3600)}" y1="${H-B}" x2="${X(k*3600)}" y2="${H-B+4}" stroke="#999"/><text x="${X(k*3600)}" y="${H-B+15}" font-size="10" text-anchor="middle">${k}</text>`;
   for(let k=1;k<=4;k++){const p=Pm/1.05*k/4;g+=`<text x="${W-R+5}" y="${YP(p)+3}" font-size="10" fill="#3a5f9e">${f(p/1000,1)}</text>`;}
   g+=`<path d="${pl(3,YP)} L${X(tm).toFixed(1)} ${YP(0).toFixed(1)} L${L} ${YP(0).toFixed(1)} Z" fill="#3a5f9e" fill-opacity=".13"/>`;
-  g+=`<path d="${pl(2,YT)}" fill="none" stroke="#6d6a64" stroke-dasharray="5 4" stroke-width="1.3"/><path d="${pl(1,YT)}" fill="none" stroke="#b5462b" stroke-width="2"/>`;
+  g+=`<path d="${pl(2,YT)}" fill="none" stroke="#5f666d" stroke-dasharray="5 4" stroke-width="1.3"/><path d="${pl(1,YT)}" fill="none" stroke="#b5462b" stroke-width="2"/>`;
   g+=`<text x="${L}" y="${H-4}" font-size="10.5">saat</text><text x="${L-5}" y="${T-8}" font-size="10.5" text-anchor="end">°C</text><text x="${W-R+5}" y="${T-8}" font-size="10.5" fill="#3a5f9e">kW</text>`;
   g+=`<g font-size="10.5"><line x1="${L+60}" y1="${H-6}" x2="${L+80}" y2="${H-6}" stroke="#b5462b" stroke-width="2"/><text x="${L+84}" y="${H-2}">fırın sıcaklığı</text>`+
-    `<line x1="${L+170}" y1="${H-6}" x2="${L+190}" y2="${H-6}" stroke="#6d6a64" stroke-dasharray="5 4"/><text x="${L+194}" y="${H-2}">program</text>`+
+    `<line x1="${L+170}" y1="${H-6}" x2="${L+190}" y2="${H-6}" stroke="#5f666d" stroke-dasharray="5 4"/><text x="${L+194}" y="${H-2}">program</text>`+
     `<rect x="${L+260}" y="${H-11}" width="18" height="9" fill="#3a5f9e" fill-opacity=".25"/><text x="${L+282}" y="${H-2}">çekilen güç</text></g>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:820px">${g}</svg>`;
 }
@@ -656,7 +658,9 @@ function grafik(sm,Pk){
 function enerjiCalis(g,Tf,Pmax,Pk,O){
   const prg=prgOku();
   if(!prg.length){$('enerji').innerHTML='<p>Pişirme programı girilmedi (Pişirme penceresinden segment ekleyin).</p>';return null;}
-  const sm=simule(g,Tf,v('m'),prg,Pmax),nom=sm.nom,kWh=sm.Ein/3.6e6,fy=v('fiyat');
+  const sm=simule(g,Tf,v('m'),prg,Pmax);
+  if(!sm){$('enerji').innerHTML='<p>Benzetim bu girdilerle yapılamadı; girdileri kontrol edin.</p>';return null;}
+  const nom=sm.nom,kWh=sm.Ein/3.6e6,fy=v('fiyat');
   if(nom.Tm>Tf+0.5)O.push(['err',`Pişirme programının en yüksek sıcaklığı (${f(nom.Tm,0)} °C), fırının maks. sıcaklığından (${f(Tf,0)} °C) yüksek.`]);
   else if(nom.Tm<Tf-0.5)O.push(['bil',`Pişirme programı ${f(nom.Tm,0)} °C'ye çıkıyor; fırın ${f(Tf,0)} °C için boyutlandırıldı. Enerji ve süre programa göre hesaplandı.`]);
   if(sm.yetersiz)O.push(['err',`Pişirme programı tamamlanamıyor: fırın ${f(sm.Tk,0)} °C'de kalıyor; bu sıcaklıkta ısıtıcı gücü (${f(Pmax(sm.Tk)/1000,1)} kW) ısı kaybına eşitleniyor. <b>Öneri:</b> gücü artırın veya yalıtımı kalınlaştırın.`]);
@@ -841,8 +845,18 @@ function calisEl(et){
 }
 
 /* ---------- 7. Ekrana yaz (Kanthal tel) ---------- */
+/* eksik / geçersiz girdi: hesap yapılmaz (boş kutu benzetimi kilitlemesin) */
+function girdiHata(){
+  const ad={W:$('lW').textContent,D:'İç derinlik',H:'İç yükseklik',Tf:'Maks. fırın sıcaklığı',th:'Isınma süresi',m:'Ürün + raf kütlesi'},alt={W:50,D:50,H:50,Tf:100,th:0.1,m:0};
+  for(const k in ad){if(k==='D'&&s('sek')!=='kare')continue;const x=v(k);if(!isFinite(x)||x<alt[k])return `${ad[k]}: geçerli bir değer girin (en az ${alt[k]}).`;}
+  const kt=[...document.querySelectorAll('.kat .kt')].filter(e=>!e.closest('.hide'));
+  if(kt.some(e=>!(parseFloat(e.value)>=1)))return 'Yalıtım katmanı kalınlığı: geçerli bir değer girin (mm).';
+  return '';
+}
 function calis(){
   gorunum();
+  const hata=girdiHata();
+  if(hata){$('oner').innerHTML=`<li class="err">${hata} Değer girilince hesap yenilenir.</li>`;return;}
   if(s('thK')==='prg'){const n=prgNominal(prgOku());if(isFinite(n.tMax)&&n.tMax>0)$('th').value=+n.tMax.toFixed(2);}
   if(s('elTip')!=='tel'){calisEl(s('elTip'));return;}
   $('hAlt').classList.remove('hide');
@@ -1062,8 +1076,10 @@ function testler(){
 $('cap').innerHTML='<option value="oto">Otomatik seç</option>'+STD.map(x=>`<option value="${x}">${f(x,2)}</option>`).join('');
 $('tip').addEventListener('change',tipUygula);
 document.body.insertAdjacentHTML('beforeend','<datalist id="kalinlar">'+KALIN.map(x=>`<option value="${x}">`).join('')+'</datalist>');
-document.addEventListener('input',e=>{if(e.target.id!=='dosya')calis();});
-document.addEventListener('change',e=>{if(e.target.id!=='tip'&&e.target.id!=='dosya')calis();});
+/* yazarken her tuşta değil, yazma bitince hesapla (telefonda kutular rahat silinsin/değişsin) */
+let calisZ=0;const calisSonra=()=>{clearTimeout(calisZ);calisZ=setTimeout(calis,350);};
+document.addEventListener('input',e=>{if(e.target.id!=='dosya')calisSonra();});
+document.addEventListener('change',e=>{if(e.target.id!=='tip'&&e.target.id!=='dosya')calisSonra();});
 tipUygula();testler();</script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
 </body>
