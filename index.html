@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fırın Teli Seçici — Kanthal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a2622">
+<link rel="apple-touch-icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fırın Teli">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232a2622'/%3E%3Crect x='11' y='10' width='42' height='44' rx='5' fill='none' stroke='%23efe9df' stroke-width='3.5'/%3E%3Cg fill='none' stroke='%23e0703a' stroke-width='2.6'%3E%3Cpath d='M16 22c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3Cpath d='M16 32c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3Cpath d='M16 42c2-5 4-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0 3-5 5 0 3 5 5 0'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1f1d1a;--mut:#6d6a64;--line:#e0dcd4;--acc:#b5462b;--ok:#2f7d4a;--uy:#9a6a00;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#2a2622;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:18px;margin:0}
+header p{margin:2px 0 0;font-size:12px;color:#cfc8bd}
+header button{background:transparent;border:1px solid #6d655c;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+.wrap{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}}
+.wrap>*{min-width:0}.tp{overflow-x:auto}
+@media(max-width:600px){.wrap{padding:8px;gap:8px}header{padding:10px 12px}label{grid-template-columns:1fr 118px;gap:6px}
+  .hero{grid-template-columns:1fr 1fr}.hero b{font-size:17px}.tabs button{padding:6px 9px;font-size:12px}.tp{padding:8px}
+  .kat{grid-template-columns:18px 1fr 60px 26px}}
+.win{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.win h2{margin:0;font-size:13.5px;padding:8px 12px;background:#efe9df;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.win h2 .n{background:var(--acc);color:#fff;border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px}
+.win .in{padding:8px 12px 10px}
+label{display:grid;grid-template-columns:1fr 140px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+input,select{width:100%;padding:5px 6px;border:1px solid #c9c3b8;border-radius:5px;font:inherit;background:#fff}
+.hint{font-size:11.5px;color:var(--mut);margin:2px 0 4px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.hero div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hero span{font-size:12px;color:var(--mut);display:block}
+.hero b{font-size:21px;font-variant-numeric:tabular-nums}
+.hero small{display:block;color:var(--mut);font-size:11.5px}
+.hero .main{border:2px solid var(--acc)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:#fbf0e6;font-weight:600}
+ul.oner{margin:0;padding-left:18px}
+ul.oner li{margin:4px 0}
+.err{color:var(--err);font-weight:600}.uy{color:var(--uy)}.ok{color:var(--ok)}.bil{color:var(--mut)}
+.box{padding:10px 12px}
+svg text{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.note{font-size:12px;color:var(--mut);padding:0 12px 10px}
+.kat{display:grid;grid-template-columns:22px 1fr 74px 26px;gap:6px;align-items:center;margin:5px 0}
+.kat .no{font-size:11px;color:var(--mut);text-align:center}
+.kat button,.kbtn{border:1px solid #c9c3b8;background:#fff;border-radius:5px;cursor:pointer;font:inherit;padding:4px 8px}
+.kat button{padding:2px 0;color:var(--err)}
+.kat .ozel{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11px;color:var(--mut)}
+.kat .ozel input{padding:3px 4px;font-size:12px}
+.ktag{font-size:10.5px;padding:0 5px;border-radius:8px;color:#fff;margin-left:4px}
+.yuz{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.yuz label{display:flex;gap:6px;margin:3px 0}.yuz input{width:auto}
+.etiket td{font-family:Consolas,"Courier New",monospace;font-size:12.5px;padding:3px 8px}
+.etiket td.v{text-align:left}
+.cmp td.v{text-align:right}
+.ktag.t1{background:#2f7d4a}.ktag.t3{background:#9a6a00}.ktag.us{background:#3a5f9e}
+details.adv{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+details.adv>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13.5px;background:#efe9df;border-radius:10px}
+details.adv[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+details.adv .sm{display:block;font-weight:400;font-size:11.5px;color:var(--mut);margin-left:18px}
+.adv .in{padding:2px 12px 12px}
+.adv h3{font-size:11.5px;color:var(--acc);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.badge{background:var(--acc);color:#fff;border-radius:9px;padding:0 7px;font-size:11px;margin-left:6px}
+.badge:empty{display:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);border-bottom:none;background:#efe9df;padding:7px 14px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-size:13px;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:600;position:relative;top:1px}
+.tp{display:none;background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:12px;margin-bottom:12px}
+.tp.on{display:block}
+.tp h3{font-size:13px;margin:14px 0 6px}.tp h3:first-child{margin-top:0}
+.tp .note{padding:8px 0 0}
+details.bilgi summary{cursor:pointer;color:var(--mut);font-size:12.5px;margin-top:8px}
+.hide{display:none!important}
+label.chk{display:flex;gap:6px;align-items:center}label.chk input{width:auto}
+.kgrp{font-size:12px;font-weight:600;color:var(--acc);margin:8px 0 2px}
+.seg{display:grid;grid-template-columns:18px 1fr 1fr 1fr 26px;gap:5px;align-items:center;margin:4px 0}
+.seg.hdr{font-size:11px;color:var(--mut);margin-bottom:0}
+.seg .no{font-size:11px;color:var(--mut);text-align:center}
+.seg input{padding:4px 5px}
+.seg button{border:1px solid #c9c3b8;background:#fff;border-radius:5px;cursor:pointer;color:var(--err);padding:2px 0;font:inherit}
+.win h4{font-size:11.5px;color:var(--acc);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.b{font-size:10.5px;padding:0 6px;border-radius:8px;color:#fff!important;margin-left:4px;white-space:nowrap}.b.ok{background:#2f7d4a}.b.kos{background:#9a6a00}.b.gen{background:#6d6a64}.b.usr{background:#3a5f9e}
+.src{display:block;font-size:10.5px;color:var(--mut)}
+td.u{color:var(--mut);font-size:12px}td.s{text-align:right}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--err);font-weight:600}
+header .hb{display:flex;gap:6px;flex-wrap:wrap}
+@media print{.tabs{display:none}.tp{display:block!important;break-inside:avoid}}@media print{.inputs,header button{display:none}.wrap{display:block}body{background:#fff}.win{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Fırın Teli Seçici</h1>
+    <p>Seramik · porselen · laboratuvar fırınları · Kanthal A-1 / APM / AF tel · Kanthal Handbook formülleri</p>
+  </div>
+  <div class="hb">
+    <button onclick="kaydet()" title="Tüm girdileri JSON dosyasına kaydet">Projeyi kaydet</button>
+    <button onclick="$('dosya').click()" title="Kaydedilmiş proje dosyasını aç">Proje aç</button>
+    <button onclick="document.querySelectorAll('details.bilgi').forEach(d=>d.open=true);window.print()">Yazdır / PDF</button>
+    <input type="file" id="dosya" accept=".json,application/json" class="hide">
+  </div>
+</header>
+
+<div class="wrap">
+<!-- ============ GİRDİLER ============ -->
+<div class="inputs">
+  <div class="win"><h2><span class="n">1</span>Fırın</h2><div class="in">
+    <label>Fırın tipi
+      <select id="tip">
+        <option value="lab">Laboratuvar fırını</option>
+        <option value="atolye" selected>Seramik atölye fırını</option>
+        <option value="endustri">Endüstriyel seramik/porselen</option>
+      </select></label>
+    <label>Fırın şekli
+      <select id="sek">
+        <option value="kare" selected>Dikdörtgen / kare</option>
+        <option value="yuv">Yuvarlak (silindir)</option>
+        <option value="sek">Sekizgen</option>
+      </select></label>
+    <label><span id="lW">İç genişlik (mm)</span><input id="W" type="number" value="600" step="10"></label>
+    <label id="lD">İç derinlik (mm)<input id="D" type="number" value="600" step="10"></label>
+    <label>İç yükseklik (mm)<input id="H" type="number" value="700" step="10"></label>
+  </div></div>
+
+  <div class="win"><h2><span class="n">2</span>Pişirme</h2><div class="in">
+    <label>Maks. fırın sıcaklığı (°C)<input id="Tf" type="number" value="1250" step="10"></label>
+    <label>Isınma süresi kaynağı
+      <select id="thK"><option value="elle" selected>Elle gir</option><option value="prg">Pişirme programından al</option></select></label>
+    <label>Isınma süresi (saat)<input id="th" type="number" value="8" step="0.5"></label>
+    <label>Ürün + raf kütlesi (kg)<input id="m" type="number" value="100" step="5"></label>
+    <div class="hint">Koni 06 ≈ 1000 °C · koni 04 ≈ 1063 °C · koni 6 ≈ 1200–1222 °C · koni 10 ≈ 1285 °C (yaklaşık)</div>
+    <h4>Pişirme programı</h4>
+    <div class="seg hdr"><span></span><span>Hız (°C/saat)</span><span>Hedef (°C)</span><span>Bekleme (dk)</span><span></span></div>
+    <div id="program"></div>
+    <button type="button" class="kbtn" onclick="segEkle('',1000,0);calis()">+ Segment ekle</button>
+    <div class="hint">Hız boş veya 0 ise o segment tam güçle (en hızlı) ısıtılır.</div>
+    <label>Elektrik birim fiyatı (TL/kWh)<input id="fiyat" type="number" step="0.01" min="0" placeholder="tarifenizden"></label>
+  </div></div>
+
+  <div class="win"><h2><span class="n">3</span>Yalıtım (içten dışa)</h2><div class="in">
+    <div class="kgrp">Duvarlar</div>
+    <div id="katmanlar"></div>
+    <button type="button" class="kbtn" onclick="katmanEkle('katmanlar','E1260',50);calis()">+ Katman ekle</button>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="tvAyni" checked>Tavan yalıtımı duvarla aynı</label>
+    <div id="tvBlok" class="hide"><div class="kgrp">Tavan</div><div id="katTavan"></div>
+      <button type="button" class="kbtn" onclick="katmanEkle('katTavan','E1260',50);calis()">+ Katman ekle</button></div>
+    <label class="chk"><input type="checkbox" id="tbAyni" checked>Taban yalıtımı duvarla aynı</label>
+    <div id="tbBlok" class="hide"><div class="kgrp">Taban</div><div id="katTaban"></div>
+      <button type="button" class="kbtn" onclick="katmanEkle('katTaban','E1260',50);calis()">+ Katman ekle</button></div>
+    <div id="yalOzet" class="hint" style="margin-top:6px"></div>
+  </div></div>
+
+  <div class="win"><h2><span class="n">4</span>Elektrik</h2><div class="in">
+    <label>Şebeke
+      <select id="seb">
+        <option value="3f" selected>3 faz</option>
+        <option value="1f">1 faz</option>
+      </select></label>
+    <label>Şebeke gerilimi
+      <select id="ger">
+        <option value="400" selected>400 / 230 V</option>
+        <option value="380">380 / 220 V</option>
+      </select></label>
+    <label>Isıtıcı eleman
+      <select id="elTip">
+        <option value="tel" selected>Kanthal tel (FeCrAl)</option>
+        <option value="mosi2">Kanthal Super (MoSi2)</option>
+        <option value="sic">Globar SD (SiC)</option>
+      </select></label>
+    <div class="hint">Tel 1400 °C'ye kadar; üstünde SiC (≤ 1600 °C) veya MoSi2 (≤ 1700/1800 °C eleman sıcaklığı).</div>
+    <div id="grpMo" class="hide">
+      <h4>Kanthal Super (U tipi eleman)</h4>
+      <label>Sınıf<select id="moSinif"><option value="1700">Super 1700</option><option value="1800">Super 1800</option></select></label>
+      <label>Boyut (ısıtma / uç Ø mm)<select id="moBoy"><option>3/6</option><option>4/9</option><option selected>6/12</option><option>9/18</option><option>12/24</option></select></label>
+      <label>Isıtma bölgesi boyu Le (mm)<input id="moLe" type="number" step="10" value="300"></label>
+      <label>Eleman sayısı<input id="moN" type="number" step="1" value="12"></label>
+    </div>
+    <div id="grpSic" class="hide">
+      <h4>Globar SD (çubuk eleman)</h4>
+      <label>Çap D (mm)<select id="sicD"><option>10</option><option>12</option><option>14</option><option>16</option><option selected>20</option><option>25</option><option>32</option><option>38</option><option>45</option><option>55</option></select></label>
+      <label>Sıcak bölge boyu B (mm)<input id="sicB" type="number" step="10" value="500"></label>
+      <label>Eleman sayısı<input id="sicN" type="number" step="1" value="12"></label>
+      <label>Nominal direnç (Ω, katalogdan)<input id="sicR" type="number" step="0.05" value="2"></label>
+      <label>Kolda seri eleman (≤ 4)<input id="sicSeri" type="number" step="1" value="2"></label>
+      <label>Gerilim rezervi (%)<input id="sicRez" type="number" step="10" value="100"></label>
+      <label>R/T eğrisi minimum çarpanı<input id="sicRT" type="number" step="0.01" value="0.9"></label>
+    </div>
+  </div></div>
+
+  <details class="adv" id="adv">
+    <summary>⚙ Gelişmiş ayarlar <span class="badge" id="advSay"></span><span class="sm">boş bırakılanlar otomatik seçilir</span></summary>
+    <div class="in">
+      <h3>Güç ve bağlantı</h3>
+      <label>Güç (kW)<input id="Pman" type="number" step="0.1" placeholder="otomatik"></label>
+      <label>Bağlantı
+        <select id="bag"><option value="oto" selected>Otomatik</option><option value="Y">Yıldız (Y)</option><option value="D">Üçgen (Δ)</option><option value="2F">İki faz arası (küçük fırın)</option></select></label>
+      <label>Isıtma bölgesi
+        <select id="bol"><option value="oto" selected>Otomatik</option><option value="1">1 bölge</option><option value="2">2 bölge (üst / alt)</option></select></label>
+      <label>Anahtarlama
+        <select id="kon"><option value="ssr" selected>SSR / tristör</option><option value="kontaktor">Kontaktör (aç-kapa)</option></select></label>
+      <label>Güç tanımı
+        <select id="rhes"><option value="sicak" selected>Sıcak (Kanthal)</option><option value="soguk">Soğuk (R20)</option></select></label>
+      <div class="hint">Soğuk direnç (R20): güç = U²/R20, atölye pratiğinde yaygın yöntem. Fırın ısınınca güç %4–6 düşer.</div>
+
+      <h3>Tel</h3>
+      <label>Alaşım
+        <select id="alas"><option value="oto" selected>Otomatik</option><option value="A1">Kanthal A-1</option><option value="APM">Kanthal APM</option><option value="AF">Kanthal AF</option></select></label>
+      <label>Tel çapı (mm)<select id="cap"></select></label>
+      <label>Montaj
+        <select id="mon"><option value="oto" selected>Otomatik</option><option value="D">Tuğla oluğunda spiral</option><option value="C">Seramik tüp üstünde spiral</option></select></label>
+      <label>Faz başına devre
+        <select id="dev"><option value="oto" selected>Otomatik</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+      <label>Yüzey yükü hedefi
+        <select id="omur"><option value="1" selected>Kanthal sınırı</option><option value="0.85">Uzun ömür (%85)</option><option value="0.7">Çok uzun ömür (%70)</option></select></label>
+      <label>Sarma borusu Ø (mm)<input id="boru" type="number" step="1" min="5" placeholder="otomatik"></label>
+
+      <h3>Tellerin döşeneceği yüzeyler</h3>
+      <div class="yuz">
+        <label class="kareY"><input type="checkbox" id="ySol" checked>Sol duvar</label>
+        <label class="kareY"><input type="checkbox" id="ySag" checked>Sağ duvar</label>
+        <label class="kareY"><input type="checkbox" id="yArka" checked>Arka duvar</label>
+        <label class="kareY"><input type="checkbox" id="yKapak" checked>Ön kapak</label>
+        <label class="yuvY"><input type="checkbox" id="yCevre" checked>Duvar (çevre)</label>
+        <label><input type="checkbox" id="yTaban">Taban</label>
+        <label><input type="checkbox" id="yTavan">Tavan</label>
+      </div>
+      <label>Duvar sıra sayısı<input id="sira" type="number" min="1" step="1" placeholder="otomatik"></label>
+      <label>Taban / tavan sıra sayısı<input id="siraT" type="number" min="1" step="1" placeholder="otomatik"></label>
+      <button type="button" class="kbtn" onclick="ileriSifirla()" style="margin-top:6px">Tümünü otomatiğe al</button>
+    </div>
+  </details>
+</div>
+
+<!-- ============ SONUÇLAR ============ -->
+<div>
+  <div class="hero" id="hero"></div>
+
+  <div class="win"><h2>Öneriler ve uyarılar</h2><div class="box">
+    <ul class="oner" id="oner"></ul>
+    <details class="bilgi"><summary>Bilgi notları (<span id="bilSay">0</span>)</summary><ul class="oner" id="bilgi"></ul></details>
+  </div></div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" class="on" data-t="tOzet">İmalat özeti</button>
+    <button type="button" data-t="tSema">Elektrik şeması</button>
+    <button type="button" data-t="tYer">Yerleşim planı</button>
+    <button type="button" data-t="tEn">Pişirme ve enerji</button>
+    <button type="button" data-t="tDet">Hesap ayrıntıları</button>
+  </div>
+  <div class="tp" id="tEn"><div id="enerji"></div>
+    <div class="note">Duvar içindeki ısı akışı zamana bağlı olarak (katman katman, k(T) ile) hesaplanır; ürün ve raflar fırın sıcaklığını izler. Soğuma sırasında enerji çekilmez. Kontrolör, fırın geride kalırsa programı bekletir (holdback). Isıtıcı tüpleri, ısıtma plakaları, muffle, kapı contası gibi iç parçaların kütlesini “Ürün + raf kütlesi”ne ekleyin; özellikle küçük elyaf fırınlarda süreyi belirgin etkiler. Kapı/baca sızıntıları dahil değildir.</div></div>
+  <div class="tp on" id="tOzet"><div id="ozet"></div></div>
+  <div class="tp" id="tSema"><div id="sema"></div>
+    <div class="note">Ön tasarım şemasıdır. Kablo kesiti, sigorta, topraklama ve emniyet devresi yetkili elektrik mühendisince onaylanmalıdır.</div></div>
+  <div class="tp" id="tYer"><div id="yer"></div><div id="yerTab" style="margin-top:8px"></div>
+    <div class="note">Her sıra, sarma borusunda sarılmış spiralin o sıranın boyuna gerilmesiyle döşenir. Aynı devrenin sıraları köprü teliyle seri bağlanır; uçlar X klemenslerine çıkar.</div></div>
+  <div class="tp" id="tDet">
+    <h3>Tel ve eleman</h3><div id="detay"></div>
+    <h3>Elektriksel değerler</h3><div id="elek"></div>
+    <h3 id="hAlt">Değerlendirilen seçenekler</h3><div id="alt"></div>
+    <details class="bilgi" id="testD"><summary>Program doğrulama testleri</summary><div id="testler"></div></details>
+  </div>
+</div>
+</div>
+<script>
+"use strict";
+/* ---------- Doğrulanmış veriler (Kanthal, Tier-1) ---------- */
+const ALAS={
+  A1:{ad:'Kanthal A-1',rho:1.45,gam:7.10,tmax:1400,ctT:[20,500,600,800,1000,1400],ct:[1,1.01,1.02,1.03,1.04,1.05]},
+  APM:{ad:'Kanthal APM',rho:1.45,gam:7.10,tmax:1425,ctT:[20,500,600,800,1000,1400],ct:[1,1.01,1.02,1.03,1.04,1.05]},
+  AF:{ad:'Kanthal AF',rho:1.39,gam:7.15,tmax:1300,ctT:[20,200,400,500,600,800,1000,1300],ct:[1,1.01,1.02,1.03,1.04,1.05,1.06,1.06]}
+};
+const PST=[800,850,900,950,1000,1050,1100,1150,1200,1250,1300];
+const PSMAX={C:[5.8,5.4,4.9,4.5,4.1,3.7,3.3,3.0,2.8,2.6,2.4],D:[5.0,4.6,4.3,3.9,3.6,3.3,3.0,2.8,2.6,2.4,2.2]};
+const MON={D:{ad:'tuğla oluğu içinde spiral',sis:1250,dAral:[2,5],kD:6,ks:2.5,duvar:35},
+           C:{ad:'seramik tüp üstünde spiral',sis:1300,dAral:[2,6.5],kD:12,ks:3,duvar:40}};
+/* 1300 °C üstü (yalnız APM + tüp, en fazla 1400 °C): Kanthal diyagramı 1300 °C'de biter; son aralık doğrusal uzatılır → Koşullu */
+function psAt(mk,Tf){const a=PSMAX[mk],n=a.length;return Tf<=1300?ip(PST,a,Tf):a[n-1]+(Tf-1300)*(a[n-1]-a[n-2])/50;}
+/* Piyasa referansı (Tier-1 üretici verisi, 2026-12): Nabertherm N/NT (1300 °C) ve W (1280 °C) kurulu güçleri; L../12 laboratuvar (1200 °C) */
+const PIY={firin:{V:[100,150,200,300,440,660,1000,1500,2200,3300,5000,7500],P:[9,11,15,20,30,40,57,75,110,140,185,235],ad:'Nabertherm N/NT/W 1280–1300 °C oda ve araba fırınları'},
+  lab:{V:[1,3,5,9,15,24,40,60],P:[1.6,1.3,2.6,3.3,3.5,4.9,6.5,9.8],ad:'Nabertherm L../12 laboratuvar fırınları (1200 °C)'}};
+function piyasaRef(V,Tf){const k=(Tf<=1200&&V<=60)?'lab':(Tf>=1200&&V>=100&&V<=7500)?'firin':null;if(!k)return null;const T=PIY[k],lx=T.V.map(Math.log),ly=T.P.map(Math.log);
+  return {P:Math.exp(ip(lx,ly,Math.log(V))),ad:T.ad};}
+const BAGAD={'1f':'1 faz',Y:'Yıldız (Y)',D:'Üçgen (Δ)','2F':'İki faz arası'};
+const STD=[0.8,0.9,1.0,1.2,1.3,1.4,1.5,1.6,1.8,2.0,2.2,2.5,2.8,3.0,3.25,3.5,3.75,4.0,4.5,5.0,5.5,6.0,6.5];
+/* Yalıtım malzemeleri: Tmax = sınıflandırma sıcaklığı (sıcak yüz üst sınırı), r = yoğunluk kg/m³,
+   kT/k = ısıl iletkenlik tablosu (°C → W/m·K), c = özgül ısı kJ/kg·K (varsayım), kay = kaynak etiketi.
+   Elyaf: Morgan Thermal Ceramics RCF Blanket datasheet, 128 kg/m³, ASTM C201 (Tier-1, Doğrulandı).
+   JM: tedarikçi veri setleri (rsrefractories, made-in-china) — üretici datasheet'ine erişilemedi (Tier-3, Koşullu). */
+const MAT={
+  JM23:{ad:'JM23 hafif tuğla (IFB)',Tmax:1260,r:580,kT:[400,1000],k:[0.14,0.20],c:1.0,kay:'t3'},
+  JM26:{ad:'JM26 hafif tuğla (IFB)',Tmax:1430,r:790,kT:[400,1000],k:[0.27,0.33],c:1.0,kay:'t3'},
+  JM28:{ad:'JM28 hafif tuğla (IFB)',Tmax:1540,r:880,kT:[400,1000],k:[0.32,0.38],c:1.0,kay:'t3'},
+  JM30:{ad:'JM30 hafif tuğla (IFB)',Tmax:1650,r:1030,kT:[400,1000],k:[0.41,0.45],c:1.0,kay:'t3'},
+  E1260:{ad:'Seramik elyaf 1260 °C (Kaowool tipi) 128 kg/m³',Tmax:1260,r:128,kT:[260,538,816,1093],k:[0.06,0.12,0.21,0.30],c:1.05,kay:'t1'},
+  E1315:{ad:'Seramik elyaf 1315 °C (Cerablanket tipi) 128 kg/m³',Tmax:1315,r:128,kT:[260,538,816,1093],k:[0.06,0.13,0.23,0.34],c:1.05,kay:'t1'},
+  E1426:{ad:'Seramik elyaf 1426 °C (Cerachem tipi) 128 kg/m³',Tmax:1426,r:128,kT:[260,538,816,1093],k:[0.06,0.13,0.23,0.34],c:1.05,kay:'t1'},
+  OZEL:{ad:'Kullanıcı tanımlı malzeme',kay:'us'}
+};
+const KAYAD={t1:'Tier-1',t3:'Koşullu',us:'kullanıcı'};
+const KALIN=[13,25,38,50,65,75,100,115,150,230];
+const IN=[6,10,13,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250];
+
+/* ---------- Yardımcılar ---------- */
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value), s=id=>$(id).value;
+const f=(x,d=1)=>isFinite(x)?x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function ip(xs,ys,x){if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(x-xs[i-1])/(xs[i]-xs[i-1])*(ys[i]-ys[i-1]);return ys[ys.length-1];}
+
+/* ---------- 1a. Yalıtım katmanları (arayüz) ---------- */
+const KLIST=['katmanlar','katTavan','katTaban'];
+function katmanEkle(cont,key,mm,oz){
+  const d=document.createElement('div');d.className='kat';
+  d.innerHTML=`<span class="no"></span>
+    <select class="km" onchange="katmanYenile()">${Object.keys(MAT).map(k=>`<option value="${k}"${k===key?' selected':''}>${MAT[k].ad}</option>`).join('')}</select>
+    <input class="kt" type="number" min="5" step="1" value="${mm}" list="kalinlar" title="Kalınlık (mm)">
+    <button type="button" title="Katmanı sil" onclick="this.parentNode.remove();katmanYenile();calis()">×</button>
+    <div class="ozel"><label>k (W/m·K)<input class="ok" type="number" step="0.01" value="${oz?oz.k:0.25}"></label>
+      <label>yoğunluk (kg/m³)<input class="or" type="number" step="10" value="${oz?oz.r:600}"></label>
+      <label>Tmax (°C)<input class="ot" type="number" step="10" value="${oz?oz.T:1300}"></label></div>`;
+  $(cont).appendChild(d);katmanYenile();
+}
+function katmanYenile(){
+  KLIST.forEach(c=>[...document.querySelectorAll('#'+c+' .kat')].forEach((d,i)=>{
+    const k=d.querySelector('.km').value;
+    d.querySelector('.no').textContent=(i+1)+'.';
+    d.querySelector('.ozel').style.display=k==='OZEL'?'grid':'none';
+  }));
+}
+/* katman listesini [anahtar, mm, özel] dizisi olarak al (kaydetme ve kopyalama için) */
+function katmanVeri(cont){return [...document.querySelectorAll('#'+cont+' .kat')].map(d=>[d.querySelector('.km').value,parseFloat(d.querySelector('.kt').value)||0,
+  {k:parseFloat(d.querySelector('.ok').value),r:parseFloat(d.querySelector('.or').value),T:parseFloat(d.querySelector('.ot').value)}]);}
+function katmanlariOku(cont){
+  return [...document.querySelectorAll('#'+cont+' .kat')].map(d=>{
+    const key=d.querySelector('.km').value,t=(parseFloat(d.querySelector('.kt').value)||0)/1000;
+    if(key==='OZEL'){const k=parseFloat(d.querySelector('.ok').value)||0.25;
+      return {key,ad:'Kullanıcı tanımlı',t,Tmax:parseFloat(d.querySelector('.ot').value)||9999,r:parseFloat(d.querySelector('.or').value)||0,kT:[0,1],k:[k,k],c:1.0,kay:'us'};}
+    return Object.assign({key,t},MAT[key]);
+  }).filter(l=>l.t>0);
+}
+/* k(T): doğrusal ara değer; tablo dışında uç doğrunun uzatılması (alt sınır 0,03 W/m·K) */
+function kAt(l,T){const x=l.kT,y=l.k,n=x.length;let i=1;while(i<n-1&&T>x[i])i++;
+  const k=y[i-1]+(T-x[i-1])/(x[i]-x[i-1])*(y[i]-y[i-1]);return Math.max(k,0.03);}
+
+/* ---------- 1b. Güç (ısıl denge) ---------- */
+/* Geometri: plan(o) = o kadar dışarıdaki yatay kesit alanı, cevre(o) = d(plan)/do, yan(o) = yan yüzey alanı.
+   Kare: (W+2o)(D+2o) · Silindir: π(r+o)² · Sekizgen (düz kenarlar arası F): 2(√2−1)(F+2o)².
+   Toplam yüzey yan(o)+2·plan(o) = dV/do olduğundan kabuk hacimleri Simpson ile tam bulunur. */
+const C8=2*(Math.SQRT2-1);
+function geo(){
+  const sk=s('sek'),W=v('W')/1000,D=sk==='kare'?v('D')/1000:W,H=v('H')/1000;
+  const plan=sk==='kare'?o=>(W+2*o)*(D+2*o):sk==='yuv'?o=>Math.PI*(W/2+o)**2:o=>C8*(W+2*o)**2;
+  const cevre=sk==='kare'?o=>2*(W+D+4*o):sk==='yuv'?o=>Math.PI*(W+2*o):o=>4*C8*(W+2*o);
+  const yan=o=>cevre(o)*(H+2*o);
+  return {sk,W,D,H,plan,cevre,yan,hacim:plan(0)*H*1000,Ain:yan(0)+2*plan(0)};
+}
+const kabukV=(A,o,t)=>t/6*(A(o)+4*A(o+t/2)+A(o+t)); // A(o) ikinci derece → Simpson tam
+const SKAD={kare:'dikdörtgen',yuv:'yuvarlak',sek:'sekizgen'};
+/* Kararlı rejim, bir yüzey grubu: seri katmanlar, alan = iç ve dış alanın geometrik ortalaması, dış h = 12 W/m²K */
+function kararliGrup(gr,Tf){
+  const L=gr.L,A=gr.A,Ta=20,dT=Tf-Ta,ho=12;let o=0;L.forEach(l=>{l.o=o;o+=l.t;});gr.top=o;
+  // başlangıç: doğrusal sıcaklık dağılımı; sonra k(T) ↔ sıcaklık 10 kez yinelenir
+  L.forEach((l,i)=>{l.Th=Tf-dT*i/L.length;l.Tc=Tf-dT*(i+1)/L.length;});
+  let q=0;
+  for(let it=0;it<10;it++){
+    L.forEach(l=>{l.km=kAt(l,(l.Th+l.Tc)/2);l.R=l.t/(l.km*Math.sqrt(A(l.o)*A(l.o+l.t)));});
+    const Rt=L.reduce((a,l)=>a+l.R,0)+1/(ho*A(o));q=dT/Rt;
+    let T=Tf;L.forEach(l=>{l.Th=T;T-=q*l.R;l.Tc=T;});
+  }
+  gr.Q=q;gr.Tdis=L.length?L[L.length-1].Tc:Tf;
+  gr.E=L.reduce((a,l)=>a+l.r*kabukV(A,l.o,l.t)*l.c*1000*((l.Th+l.Tc)/2-Ta),0);
+  return gr;
+}
+function guc(){
+  const G=geo(),Tf=v('Tf'),Ta=20,dT=Tf-Ta,ho=12;
+  const tv=$('tvAyni').checked,tb=$('tbAyni').checked;
+  const grp=[{ad:'Duvar',A:G.yan,L:katmanlariOku('katmanlar')},
+    {ad:'Tavan',A:G.plan,L:katmanlariOku(tv?'katmanlar':'katTavan'),ayni:tv},
+    {ad:'Taban',A:G.plan,L:katmanlariOku(tb?'katmanlar':'katTaban'),ayni:tb}];
+  let Q=0,E=0;
+  grp.forEach(gr=>{kararliGrup(gr,Tf);Q+=gr.Q;E+=gr.E;});
+  const Ech=(v('m')||0)*1000*dT; // ürün/raf cp ≈ 1 kJ/kg·K (yaklaşık)
+  E+=Ech;
+  const Pa=(E/(v('th')*3600)+Q)*1.2;
+  const Pm=v('Pman');
+  return {P:Pm>0?Pm*1000:Pa,oto:!(Pm>0),Pa,Q,E,Ech,Ain:G.Ain,hacim:G.hacim,G,grp,
+    Tdis:Math.max(...grp.map(x=>x.Tdis)),L:grp[0].L,top:grp[0].top,bos:grp.some(x=>!x.L.length)};
+}
+/* ekranda gösterilecek yalıtım grupları: duvarla aynı olanlar duvara katılır */
+function yalGrup(g){const d=g.grp[0],ek=g.grp.filter(x=>x.ayni);
+  const out=[{ad:'Duvar'+ek.map(x=>' + '+x.ad.toLocaleLowerCase('tr-TR')).join(''),L:d.L,top:d.top,Tdis:Math.max(d.Tdis,...ek.map(x=>x.Tdis)),Q:d.Q+ek.reduce((a,x)=>a+x.Q,0)}];
+  g.grp.slice(1).filter(x=>!x.ayni).forEach(x=>out.push(x));return out;}
+function yalOzet(g){
+  if(g.bos){$('yalOzet').innerHTML='<b style="color:var(--err)">Yalıtım katmanı olmayan yüzey var.</b>';return;}
+  $('yalOzet').innerHTML=yalGrup(g).map(gr=>`<b>${gr.ad}</b>: ${f(gr.top*1000,0)} mm · dış yüzey ≈ ${f(gr.Tdis,0)} °C · kayıp ${f(gr.Q/1000,2)} kW<br>`+
+    gr.L.map((l,i)=>{const ok=l.Th<=l.Tmax;return `${i+1}. sıcak yüz ${f(l.Th,0)} °C / sınır ${l.Tmax<9999?f(l.Tmax,0):'—'} °C ${ok?'✓':'<b style="color:var(--err)">✗</b>'} · k≈${f(l.km,3)}<span class="ktag ${l.kay}">${KAYAD[l.kay]}</span>`;}).join('<br>')).join('<br>')+
+    `<br>Toplam sürekli ısı kaybı <b>${f(g.Q/1000,2)} kW</b>`;
+}
+
+/* ---------- 2. Tel tasarımı (Kanthal formülleri) ---------- */
+const GERI=1; // borudan çıkan spiralin iç çapı ≈ boru + 1 mm (imalat verisiyle kalibre)
+const CR=['#c0392b','#1f5fbf','#2f7d4a','#9a6a00','#7b3fa0','#0f7c86','#d35400','#2c3e50','#8e44ad','#16a085','#7f5539','#4a4a4a'];
+const telCap=(I,rho,ct,ps)=>Math.cbrt(rho*I*I*ct/(24.674*ps)); // Kanthal: d = ∛(ρ·I²·Ct / (24,674·p))
+function telTasarim(P,U,al,mk,Tf,o){
+  const ct=o.ct||ip(al.ctT,al.ct,Math.min(Tf+100,al.tmax));     // o.ct, o.ps: yalnız doğrulama testleri için
+  const ps=o.ps||psAt(mk,Tf)*(o.onoff?0.8:1)*o.kOm;
+  const Ph=o.soguk?P/ct:P;                       // sıcak çalışma gücü
+  const I=Ph/U, dreq=telCap(I,al.rho,ct,ps);
+  const d=o.dFix||STD.find(x=>x>=dreq-1e-9)||NaN;
+  const RT=U*U/Ph,R20=RT/ct,Rm=4*al.rho/(Math.PI*d*d),L=R20/Rm,q=Math.PI*d*d/4;
+  const DmOto=!(o.Dm>0), Dc=DmOto?MON[mk].kD*d:o.Dm+GERI+2*d, Dm=DmOto?Dc-2*d-GERI:o.Dm;
+  const w=1000*L/(Math.PI*(Dc-d)), sp=MON[mk].ks*d;
+  return {I,ct,Ph,Pc:U*U/R20,psMax:ps,dreq,d,q,RT,R20,Rm,L,G:al.gam*q*L/1000,ps:Ph/(10*Math.PI*d*L),Dc,Dm,DmOto,sp,w};
+}
+
+/* ---------- 3. Eleman yerleşimi (yüzey · sıra · devre) ---------- */
+/* yüzey: [kimlik, ad, sıra boyu türü]  W/D = kare duvar, C = yuvarlak/sekizgen çevre, F = taban/tavan */
+const YUZK=[['ySol','Sol duvar','D'],['yArka','Arka duvar','W'],['ySag','Sağ duvar','D'],['yKapak','Ön kapak','W'],['yTaban','Taban','F'],['yTavan','Tavan','F']];
+const YUZY=[['yCevre','Duvar (çevre)','C'],['yTaban','Taban','F'],['yTavan','Tavan','F']];
+const yuzler=()=>s('sek')==='kare'?YUZK:YUZY, yatay=id=>id==='yTaban'||id==='yTavan';
+function yerlesim(zones,Nz,t){
+  const sk=s('sek'),dim={W:v('W'),D:sk==='kare'?v('D'):v('W'),H:v('H')},H=dim.H,mH=Math.min(100,0.15*H),marj=x=>Math.min(60,0.1*x);
+  const sec=yuzler().filter(y=>$(y[0]).checked);
+  const runOf=(k,i,n)=>{
+    if(k==='W'||k==='D')return Math.max(dim[k]-marj(dim[k]),50);
+    if(k==='C'){const P=sk==='yuv'?Math.PI*dim.W:4*C8*dim.W;return Math.max(P-Math.min(100,0.05*P),50);} // uç çıkışı için boşluk
+    if(sk==='kare')return Math.max(dim.D-marj(dim.D),50);
+    // yuvarlak/sekizgen taban–tavan: sıralar paralel kirişler; her sıranın kendi boyu
+    const F=dim.W,x=Math.abs((i+0.5)*F/n-F/2),a=F*(Math.SQRT2-1);
+    const c=sk==='yuv'?2*Math.sqrt(Math.max(F*F/4-x*x,0)):(x<=a/2?F:F-2*(x-a/2));
+    return Math.max(c-marj(F),50);};
+  const sU=Math.round(v('sira')),tU=Math.round(v('siraT'));
+  const nt=tU>0?tU:Math.max(1,Math.min(10,Math.floor((dim.W-mH)/200)));
+  let nw;
+  if(sU>0)nw=sU;else{
+    const duvarRun=sec.filter(y=>!yatay(y[0])).reduce((a,y)=>a+runOf(y[2]),0);
+    let tabRun=0;sec.filter(y=>yatay(y[0])).forEach(y=>{for(let i=0;i<nt;i++)tabRun+=runOf('F',i,nt);});
+    const gerek=t.w*Nz*zones*t.sp/0.95, nMax=Math.max(2,Math.floor((H-mH)/(1.5*t.Dc)));
+    const need=duvarRun>0?Math.ceil((gerek-tabRun)/duvarRun):0;
+    nw=Math.min(Math.max(Math.round((H-mH)/140),need,2),Math.max(nMax,2),24);
+    if(zones===2&&nw%2)nw++;
+    // yalnız eşit boylu çevre sıraları varsa: sıra sayısı devre sayısının katı olsun (devreler eşit yüklenir)
+    if(sec.length&&sec.every(y=>y[2]==='C')){const k=Nz*zones,n2=Math.ceil(nw/k)*k;if(n2<=Math.min(Math.max(nMax,2),24))nw=n2;}
+  }
+  const Z=Array.from({length:zones},()=>[]);
+  sec.forEach(([id,ad,rk])=>{const n=yatay(id)?nt:nw;
+    for(let i=0;i<n;i++){const z=id==='yTaban'?zones-1:id==='yTavan'?0:(zones===2&&i>=n/2?1:0);Z[z].push({id,ad,no:i+1,run:runOf(rk,i,n),z});}});
+  const dev=[];
+  Z.forEach((rows,z)=>{
+    const C=Array.from({length:Nz},(_,j)=>({no:z*Nz+j+1,j,z,rows:[],run:0,say:{}}));
+    // 1) en uzun sıradan başlayarak en az yüklü devreye ver (LPT) → devre boyları eşitlenir
+    [...rows].sort((a,b)=>b.run-a.run).forEach(r=>{const c=C.reduce((a,b)=>b.run<a.run?b:a);c.run+=r.run;c.say[r.id]=(c.say[r.id]||0)+1;});
+    // 2) sayılar korunarak her devreye bitişik sıralar verilir (köprü teli kısa kalsın)
+    yuzler().forEach(([id])=>{const rs=rows.filter(r=>r.id===id).sort((a,b)=>a.no-b.no);let p=0;
+      C.forEach(c=>{for(let k=0;k<(c.say[id]||0);k++){const r=rs[p++];r.c=c.no;c.rows.push(r);}});});
+    C.forEach(c=>{c.adim=c.run>0?c.run/t.w:0;c.rows.forEach(r=>{r.L=t.L*r.run/c.run;r.w=r.L*1000/(Math.PI*(t.Dc-t.d));});
+      c.sipir=c.rows.reduce((a,r)=>a+Math.round(r.w),0);});
+    dev.push(...C);
+  });
+  const dolu=dev.filter(c=>c.run>0), rows=Z.flat();
+  const zDen=Math.max(0,...Z.map((_,z)=>{const a=dolu.filter(c=>c.z===z).map(c=>c.run);return a.length?Math.max(...a)/Math.min(...a)-1:0;}));
+  return {nw,nt,zones,rows,dev,zDen,bos:dolu.length<dev.length,aralik:(H-mH)/nw,
+    minAdim:dolu.length?Math.min(...dolu.map(c=>c.adim)):0,sipir:dev.reduce((a,c)=>a+c.sipir,0)};
+}
+
+/* ---------- 4. Otomatik seçim ---------- */
+function sec(){
+  const Tf=v('Tf'),onoff=s('kon')==='kontaktor',g=guc(),P=g.P,lab=s('tip')==='lab';
+  const Ug=+s('ger'),Un=Ug===400?230:220,soguk=s('rhes')==='soguk',kOm=+s('omur'),Dm=v('boru'),dFix=s('cap')==='oto'?0:+s('cap');
+  let ak=s('alas'); if(ak==='oto') ak=Tf<=1200?'A1':'APM';
+  const al=ALAS[ak];
+  let mk=s('mon'); if(mk==='oto') mk=Tf<=1250?'D':'C';
+  const sebeke=s('seb'),bag=s('bag'),devS=s('dev'),bolS=s('bol');
+  const bags=sebeke==='1f'?['1f']:(bag==='oto'?(P<=10000?['Y','D','2F']:['Y','D']):[bag]); // 2F: piyasada en çok 10 kW (Nabertherm Top 80, LH 15–30, LH 30/14)
+  const devs=devS==='oto'?[1,2,3,4]:[+devS];
+  const zs=bolS==='oto'?[sebeke==='3f'&&(v('H')>=1000||P>60000)?2:1]:[+bolS];
+  const o={onoff,soguk,kOm,Dm,dFix}, sec=[];
+  for(const z of zs)for(const b of bags)for(const n of devs){
+    const faz=(b==='Y'||b==='D')?3:1,Nz=faz*n,N=Nz*z,U=b==='1f'?Un:(b==='Y'?Ug/Math.sqrt(3):Ug);
+    const t=telTasarim(P/N,U,al,mk,Tf,o), y=yerlesim(z,Nz,t);
+    let ceza=0; const neden=[], dmin=lab?1.5:3, [dlo,dhi]=MON[mk].dAral;
+    if(!dFix){if(t.d<dmin){ceza+=(dmin-t.d)*40;neden.push('tel ince');}else if(t.d<dlo)ceza+=10;}
+    if(t.d>dhi){ceza+=(t.d-dhi)*30;neden.push('tel çok kalın');}
+    if(t.ps>t.psMax*1.005){ceza+=50+(t.ps/t.psMax-1)*100;neden.push('yüzey yükü sınırı aşılıyor');}
+    if(y.bos){ceza+=100;neden.push('devre sayısı sıra sayısından fazla');}
+    else if(y.minAdim<t.sp){ceza+=60;neden.push('spiraller sıralara sığmıyor');}
+    if(y.aralik<1.5*t.Dc){ceza+=40;neden.push('sıra aralığı dar');}
+    if(y.zDen>0.25){ceza+=8;neden.push('devre yükleri dengesiz');}
+    ceza+=(n-1)*6+(b==='D'?2:0)+(b==='2F'?8:0);
+    if(!isFinite(t.d)){ceza+=999;neden.push('standart tel yok');}
+    sec.push({b,n,z,Nz,N,U,faz,t,y,ceza,neden});
+  }
+  sec.sort((a,b)=>a.ceza-b.ceza);
+  return {g,P,al,ak,mk,onoff,Tf,lab,sec,best:sec[0],Ug,Un,soguk,kOm};
+}
+const fazAd=(b,j)=>b.b==='1f'?'L–N':b.b==='2F'?'L1–L2':b.b==='Y'?['L1','L2','L3'][j%3]+'–yıldız':['L1–L2','L2–L3','L3–L1'][j%3];
+
+/* ---------- 5. Elektrik şeması (SVG) ---------- */
+function sema(r){
+  const b=r.best,t=b.t,n=b.n*b.z,sw=(r.onoff?'K1 kontaktör':'SSR / tristör')+(b.z>1?' ×'+b.z+' (bölge başına)':'');
+  const lbl=`${f(t.RT,2)} Ω sıcak · Ø${f(t.d,2)} mm · ${f(t.L,1)} m`;
+  const res=(x1,y1,x2,y2)=>{const hor=y1===y2;if(hor){const m=(x1+x2)/2;return `<line x1="${x1}" y1="${y1}" x2="${m-28}" y2="${y1}" class="w"/><rect x="${m-28}" y="${y1-8}" width="56" height="16" class="r"/><line x1="${m+28}" y1="${y1}" x2="${x2}" y2="${y2}" class="w"/>`;}
+    const m=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${m-28}" class="w"/><rect x="${x1-8}" y="${m-28}" width="16" height="56" class="r"/><line x1="${x1}" y1="${m+28}" x2="${x2}" y2="${y2}" class="w"/>`;};
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#1f1d1a"/>`;
+  const box=(x,y,w,h,txt)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="b"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11">${txt}</text>`;
+  let g='',xs,names;
+  const st=`<style>.w{stroke:#1f1d1a;stroke-width:1.6;fill:none}.r{fill:#f6d9c9;stroke:#b5462b;stroke-width:1.6}.b{fill:#fff;stroke:#6d6a64;stroke-width:1.2}.pe{stroke:#2f7d4a;stroke-width:1.6;stroke-dasharray:6 3}.ct{stroke:#3a5f9e;stroke-width:1.3;fill:none}</style>`;
+  if(b.faz===1){xs=[110,210];names=b.b==='1f'?['L','N']:['L1','L2'];}else{xs=[90,170,250];names=['L1','L2','L3'];}
+  xs.forEach((x,i)=>{g+=`<text x="${x}" y="22" text-anchor="middle" font-size="12" font-weight="600">${names[i]}</text><line x1="${x}" y1="28" x2="${x}" y2="60" class="w"/>`;});
+  const x0=xs[0]-25,x1=xs[xs.length-1]+25;
+  g+=box(x0,60,x1-x0,26,`Q1 ana şalter ${b.faz===1?'2':'3'} kutup · ${r.In} A`);
+  xs.forEach(x=>{g+=`<line x1="${x}" y1="86" x2="${x}" y2="110" class="w"/>`;});
+  g+=box(x0,110,x1-x0,26,sw);
+  xs.forEach(x=>{g+=`<line x1="${x}" y1="136" x2="${x}" y2="160" class="w"/>`;});
+  const nTxt=n>1?` · her kolda ${n} paralel devre${b.z>1?' ('+b.z+' bölge × '+b.n+')':''}`:'';
+  if(b.faz===1){
+    g+=`<line x1="110" y1="160" x2="110" y2="185" class="w"/><line x1="210" y1="160" x2="210" y2="185" class="w"/>`;
+    g+=res(110,185,110,285)+`<line x1="110" y1="285" x2="110" y2="300" class="w"/><line x1="110" y1="300" x2="210" y2="300" class="w"/><line x1="210" y1="185" x2="210" y2="300" class="w"/>`;
+    g+=`<text x="128" y="240" font-size="11">R1${n>1?' ×'+n:''}</text>`;
+  }else if(b.b==='Y'){
+    xs.forEach((x,i)=>{g+=res(x,160,x,270)+`<text x="${x+12}" y="220" font-size="11">R${i+1}${n>1?' ×'+n:''}</text>`;});
+    g+=`<line x1="90" y1="270" x2="250" y2="270" class="w"/>`+dot(170,270)+`<text x="170" y="290" text-anchor="middle" font-size="11">yıldız noktası (N bağlanması isteğe bağlı)</text>`;
+  }else{
+    g+=`<line x1="90" y1="160" x2="90" y2="300" class="w"/><line x1="170" y1="160" x2="170" y2="250" class="w"/><line x1="250" y1="160" x2="250" y2="300" class="w"/>`;
+    g+=res(90,200,170,200)+dot(90,200)+dot(170,200)+`<text x="130" y="190" text-anchor="middle" font-size="11">R1${n>1?' ×'+n:''}</text>`;
+    g+=res(170,250,250,250)+dot(170,250)+dot(250,250)+`<text x="210" y="240" text-anchor="middle" font-size="11">R2${n>1?' ×'+n:''}</text>`;
+    g+=res(90,300,250,300)+`<text x="170" y="290" text-anchor="middle" font-size="11">R3${n>1?' ×'+n:''}</text>`;
+  }
+  g+=`<text x="300" y="22" font-size="12" font-weight="600" fill="#2f7d4a">PE</text><line x1="310" y1="28" x2="310" y2="315" class="pe"/><text x="316" y="312" font-size="10" fill="#2f7d4a">gövde topraklaması</text>`;
+  g+=`<text x="20" y="335" font-size="11.5" font-weight="600">Her eleman: ${lbl}${nTxt}</text>`;
+  g+=`<text x="20" y="352" font-size="11">Bağlantı: ${b.b==='1f'?'1 faz '+r.Un+' V':b.b==='2F'?'3 faz şebekede L1–L2 arası '+r.Ug+' V (L3 boş)':b.b==='Y'?'3 faz '+r.Ug+' V yıldız — eleman gerilimi '+f(b.U,0)+' V':'3 faz '+r.Ug+' V üçgen — eleman gerilimi '+r.Ug+' V'} · Toplam ${b.N} devre · ${f(r.P/1000,2)} kW</text>`;
+  const cx=400;let y=40;
+  g+=`<text x="${cx}" y="22" font-size="12" font-weight="600" fill="#3a5f9e">Kontrol devresi</text>`;
+  const adim=['F1 kontrol sigortası','S1 kapı emniyet şalteri','F2 bağımsız aşırı sıcaklık koruması',
+    (b.z>1?`PID ×${b.z} (TC1 üst, TC2 alt)`:'PID sıcaklık kontrolörü')+' · TC tip '+(r.Tf>1200?'S/R':'K/N'),
+    (r.onoff?'K1 kontaktör bobini':'SSR / tristör tetikleme')+(b.z>1?' ×'+b.z:'')];
+  adim.forEach((a,i)=>{g+=box(cx,y,230,26,a);if(i<adim.length-1)g+=`<line x1="${cx+115}" y1="${y+26}" x2="${cx+115}" y2="${y+40}" class="ct"/><path d="M${cx+111} ${y+35} L${cx+115} ${y+40} L${cx+119} ${y+35}" class="ct"/>`;y+=40;});
+  g+=`<text x="${cx}" y="${y+10}" font-size="10.5" fill="#6d6a64">Kapı açılınca veya aşırı sıcaklıkta ısıtıcı enerjisi kesilir.</text>`;
+  return `<svg viewBox="0 0 650 365" width="100%" style="max-width:820px">${st}${g}</svg>`;
+}
+
+/* ---------- 6. Yerleşim planı (SVG) ---------- */
+function yerSema(r){
+  const b=r.best,y=b.y,PW=250,RH=15,G=12,pos=s('sek')==='kare'?{yTavan:[0,0],yArka:[1,0],ySol:[0,1],yTaban:[1,1],ySag:[2,1],yKapak:[1,2]}:{yTavan:[0,0],yCevre:[1,0],yTaban:[2,0]};
+  const by={};y.rows.forEach(q=>{(by[q.id]=by[q.id]||[]).push(q);});
+  const ids=Object.keys(by);
+  const hr=[0,1,2].map(k=>Math.max(0,...ids.filter(id=>pos[id][1]===k).map(id=>26+by[id].length*RH)));
+  const Y0=[0];for(let k=0;k<3;k++)Y0.push(Y0[k]+hr[k]+(hr[k]?G:0));
+  let g='';
+  ids.forEach(id=>{const [cx,gr]=pos[id],x=cx*(PW+G),y0=Y0[gr],rs=by[id].sort((a,c)=>a.no-c.no);
+    g+=`<rect x="${x}" y="${y0}" width="${PW}" height="${26+rs.length*RH}" rx="6" fill="#faf8f4" stroke="#d6d0c5"/>`;
+    g+=`<text x="${x+PW/2}" y="${y0+15}" text-anchor="middle" font-size="11.5" font-weight="600">${rs[0].ad.toLocaleUpperCase('tr-TR')} · ${rs.length} SIRA</text>`;
+    rs.forEach((q,i)=>{const yy=y0+21+i*RH,c=CR[(q.c-1)%CR.length];
+      g+=`<rect x="${x+6}" y="${yy}" width="${PW-12}" height="${RH-3}" rx="2" fill="#fff" stroke="${c}" stroke-width="1.4"/><text x="${x+PW/2}" y="${yy+9.3}" text-anchor="middle" font-size="9" fill="${c}">D${q.c} · TEL ${f(q.L*100,0)} CM / ${Math.round(q.w)} SİPİR</text>`;});
+  });
+  const ly=Y0[3]+4;
+  y.dev.forEach((c,i)=>{const lx=(i%3)*(PW+G),yy=ly+Math.floor(i/3)*16;
+    g+=`<rect x="${lx}" y="${yy}" width="10" height="10" fill="${CR[(c.no-1)%CR.length]}"/><text x="${lx+14}" y="${yy+9}" font-size="10">D${c.no} · ${fazAd(b,c.j)} · X${2*c.no-1}–X${2*c.no}${b.z>1?(c.z?' · alt bölge':' · üst bölge'):''}</text>`;});
+  const H=ly+Math.ceil(y.dev.length/3)*16+4;
+  return `<svg viewBox="0 0 ${3*PW+2*G} ${H}" width="100%" style="max-width:820px">${g}</svg>`;
+}
+
+/* ---------- 7a. Pişirme programı ---------- */
+function segEkle(r,T,h){
+  const d=document.createElement('div');d.className='seg';
+  d.innerHTML=`<span class="no"></span><input class="sr" type="number" min="0" step="10" value="${r}" placeholder="tam güç" title="Hız (°C/saat)">`+
+    `<input class="sT" type="number" step="10" value="${T}" title="Hedef sıcaklık (°C)"><input class="sh" type="number" min="0" step="5" value="${h}" title="Bekleme (dakika)">`+
+    `<button type="button" title="Segmenti sil" onclick="this.parentNode.remove();segYenile();calis()">×</button>`;
+  $('program').appendChild(d);segYenile();}
+function segYenile(){[...document.querySelectorAll('#program .seg')].forEach((d,i)=>d.querySelector('.no').textContent=(i+1)+'.');}
+function prgOku(){return [...document.querySelectorAll('#program .seg')].map(d=>({r:Math.max(parseFloat(d.querySelector('.sr').value)||0,0),
+  T:parseFloat(d.querySelector('.sT').value),h:Math.max(parseFloat(d.querySelector('.sh').value)||0,0)})).filter(x=>isFinite(x.T));}
+function prgKur(p){$('program').innerHTML='';p.forEach(x=>segEkle(x[0]||'',x[1],x[2]||0));}
+/* programdaki (nominal) süreler, saat. Tam güç segmentinin süresi önceden bilinmez → NaN */
+function prgNominal(p,Ta=20){let T=Ta,t=0,tMax=NaN,ok=false;const Tm=p.length?Math.max(...p.map(x=>x.T)):NaN;
+  const seg=p.map(x=>{const d=x.r>0?Math.abs(x.T-T)/x.r:NaN;t+=d;if(x.T===Tm&&!ok){tMax=t;ok=true;}t+=x.h/60;T=x.T;return d;});
+  return {seg,top:t,tMax,Tm};}
+
+/* ---------- 7b. Zamana bağlı ısıl benzetim ----------
+   Her yüzey grubu (duvar/tavan/taban) katmanlara, katmanlar ~8 mm'lik hücrelere bölünür (sonlu hacim, açık yöntem).
+   Hücre hacmi gerçek kabuk geometrisinden (Simpson), iletkenlik k(T) ile hesaplanır. Fırın iç havası + ürün/raf +
+   ilk hücreler tek düğümdür. Kontrolör: ayar noktası programa göre ilerler, güç ≤ Pmax(T); fırın 10 °C'den fazla
+   geride kalırsa ayar noktası bekletilir (holdback). Dış yüzey: h = 12 W/m²K (kararlı rejim hesabıyla aynı). */
+function simule(g,Tf,m,prg,Pmax){
+  const Ta=20,ho=12,DX=0.008,Ck0=Math.max(m||0,0)*1000;
+  const gs=g.grp.map(gr=>{const c=[];
+    const hucre=(l,x0,dx,rc)=>c.push({l,dx,Ai:gr.A(x0),Ao:gr.A(x0+dx),C:rc*kabukV(gr.A,x0,dx),T:Ta,k:0});
+    gr.L.forEach((l,li)=>{const rc=Math.max(l.r||0,50)*(l.c||1)*1000;let x=l.o,t=l.t;
+      if(li===0&&t>0.004){hucre(l,x,0.001,rc);x+=0.001;t-=0.001;} // sıcak yüzde 1 mm'lik hücre: düğüm yüzeye yakın olsun
+      const n=Math.max(2,Math.round(t/DX)),dx=t/n;for(let j=0;j<n;j++)hucre(l,x+j*dx,dx,rc);});
+    return {c,Aout:gr.A(gr.top),A0:gr.A(0),G:new Float64Array(c.length)};});
+  const ilet=Tsabit=>gs.forEach(q=>{const c=q.c,n=c.length;
+    c.forEach(x=>{x.k=kAt(x.l,Tsabit===undefined?x.T:Tsabit);});
+    for(let i=0;i<n-1;i++)q.G[i]=1/(c[i].dx/2/(c[i].k*c[i].Ao)+c[i+1].dx/2/(c[i+1].k*c[i+1].Ai));
+    if(n)q.G[n-1]=1/(c[n-1].dx/2/(c[n-1].k*c[n-1].Ao)+1/(ho*q.Aout));});
+  const Ck=Ck0+gs.reduce((a,q)=>a+(q.c.length?q.c[0].C:0),0)||1;
+  ilet(Tf);let dt=30;                                   // kararlılık sınırı en yüksek k ile
+  gs.forEach(q=>{for(let i=1;i<q.c.length;i++)dt=Math.min(dt,0.45*q.c[i].C/(q.G[i-1]+q.G[i]));});
+  dt=Math.min(dt,0.45*Ck/gs.reduce((a,q)=>a+(q.c.length?q.G[0]:ho*q.A0),0));
+  ilet();
+  const nom=prgNominal(prg),Tm=nom.Tm,tSinir=((isFinite(nom.top)?nom.top:0)*3+72)*3600;
+  let t=0,Tk=Ta,Tset=Ta,si=0,faz='ramp',kalan=0,yon=prg.length&&prg[0].T<Ta?-1:1;
+  let Ein=0,Eloss=0,tUlas=NaN,tTam=0,Pmx=0,adim=0,yetersiz=false,hSon=-1e9;
+  const segT=[],segBas=[0],hist=[],dH=Math.max(60,(isFinite(nom.top)?nom.top*3600:36000)/400);
+  const akis=()=>{let fin=0,fo=0;gs.forEach(q=>{const c=q.c,n=c.length;if(!n){const x=ho*q.A0*(Tk-Ta);fin+=x;fo+=x;return;}
+    c[0].T=Tk;fin+=q.G[0]*(Tk-c[1].T);fo+=q.G[n-1]*(c[n-1].T-Ta);});return [fin,fo];};
+  while(si<prg.length){
+    if(t>tSinir){yetersiz=true;break;}
+    const S=prg[si];
+    if(++adim%20===0)ilet();
+    const [fin,fo]=akis();
+    if(faz==='ramp'){
+      if(S.r>0){let a=S.r*dt/3600;if((yon>0&&Tk<Tset-10)||(yon<0&&Tk>Tset+10))a=0;Tset=yon>0?Math.min(S.T,Tset+a):Math.max(S.T,Tset-a);}
+      else Tset=S.T;}
+    const Pm=Pmax(Tk);let P=Math.min(Math.max(Ck*(Tset-Tk)/dt+fin,0),Pm);
+    if(Pm>0&&P>=Pm*0.999)tTam+=dt;
+    gs.forEach(q=>{const c=q.c,n=c.length,G=q.G;if(!n)return;let qin=G[0]*(Tk-c[1].T);
+      for(let i=1;i<n;i++){const qo=i<n-1?G[i]*(c[i].T-c[i+1].T):G[i]*(c[i].T-Ta);c[i].T+=dt*(qin-qo)/c[i].C;qin=qo;}});
+    Tk+=dt*(P-fin)/Ck;Ein+=P*dt;Eloss+=fo*dt;Pmx=Math.max(Pmx,P);t+=dt;
+    if(!isFinite(tUlas)&&Tk>=Tm-1)tUlas=t;
+    if(t-hSon>=dH){hist.push([t,Tk,Tset,P]);hSon=t;}
+    if(faz==='ramp'){if(Tset===S.T&&(yon>0?Tk>=S.T-1:Tk<=S.T+1)){faz='hold';kalan=S.h*60;segT.push(t-segBas[si]);}}
+    else{kalan-=dt;if(kalan<=0){si++;faz='ramp';segBas.push(t);if(si<prg.length)yon=prg[si].T<Tk?-1:1;}}
+  }
+  let Ed=0;gs.forEach(q=>q.c.forEach((x,i)=>{Ed+=x.C*((i===0?Tk:x.T)-Ta);}));
+  hist.push([t,Tk,Tset,0]);
+  return {t,tUlas,tTam,Ein,Eloss,Ed,Esarj:Ck0*(Tk-Ta),Pmx,segT,yetersiz,hist,nom,Tk,dt,qOut:akis()[1]};
+}
+const saat=x=>{if(!isFinite(x))return '—';let H=Math.floor(x/3600),M=Math.round((x-H*3600)/60);if(M===60){H++;M=0;}return H+' sa '+M+' dk';};
+function grafik(sm,Pk){
+  const h=sm.hist;if(h.length<2)return '';
+  const W=660,H=250,L=46,R=50,T=24,B=34,tm=h[h.length-1][0],Tm=Math.max(...h.map(x=>Math.max(x[1],x[2])))*1.05,Pm=Math.max(Pk,...h.map(x=>x[3]))*1.05||1;
+  const X=t=>L+(W-L-R)*t/tm,YT=q=>T+(H-T-B)*(1-q/Tm),YP=p=>T+(H-T-B)*(1-p/Pm);
+  const pl=(i,Y)=>h.map((x,j)=>(j?'L':'M')+X(x[0]).toFixed(1)+' '+Y(x[i]).toFixed(1)).join(' ');
+  let g=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fff" stroke="#d6d0c5"/>`;
+  for(let q=200;q<Tm;q+=200)g+=`<line x1="${L}" y1="${YT(q)}" x2="${W-R}" y2="${YT(q)}" stroke="#eee"/><text x="${L-5}" y="${YT(q)+3}" font-size="10" text-anchor="end">${q}</text>`;
+  const nx=tm/3600,sx=nx>48?8:nx>24?4:nx>12?2:1;
+  for(let k=0;k*3600<=tm;k+=sx)g+=`<line x1="${X(k*3600)}" y1="${H-B}" x2="${X(k*3600)}" y2="${H-B+4}" stroke="#999"/><text x="${X(k*3600)}" y="${H-B+15}" font-size="10" text-anchor="middle">${k}</text>`;
+  for(let k=1;k<=4;k++){const p=Pm/1.05*k/4;g+=`<text x="${W-R+5}" y="${YP(p)+3}" font-size="10" fill="#3a5f9e">${f(p/1000,1)}</text>`;}
+  g+=`<path d="${pl(3,YP)} L${X(tm).toFixed(1)} ${YP(0).toFixed(1)} L${L} ${YP(0).toFixed(1)} Z" fill="#3a5f9e" fill-opacity=".13"/>`;
+  g+=`<path d="${pl(2,YT)}" fill="none" stroke="#6d6a64" stroke-dasharray="5 4" stroke-width="1.3"/><path d="${pl(1,YT)}" fill="none" stroke="#b5462b" stroke-width="2"/>`;
+  g+=`<text x="${L}" y="${H-4}" font-size="10.5">saat</text><text x="${L-5}" y="${T-8}" font-size="10.5" text-anchor="end">°C</text><text x="${W-R+5}" y="${T-8}" font-size="10.5" fill="#3a5f9e">kW</text>`;
+  g+=`<g font-size="10.5"><line x1="${L+60}" y1="${H-6}" x2="${L+80}" y2="${H-6}" stroke="#b5462b" stroke-width="2"/><text x="${L+84}" y="${H-2}">fırın sıcaklığı</text>`+
+    `<line x1="${L+170}" y1="${H-6}" x2="${L+190}" y2="${H-6}" stroke="#6d6a64" stroke-dasharray="5 4"/><text x="${L+194}" y="${H-2}">program</text>`+
+    `<rect x="${L+260}" y="${H-11}" width="18" height="9" fill="#3a5f9e" fill-opacity=".25"/><text x="${L+282}" y="${H-2}">çekilen güç</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:820px">${g}</svg>`;
+}
+/* benzetimi çalıştırır, "Pişirme ve enerji" sekmesini doldurur, uyarıları O'ya ekler */
+function enerjiCalis(g,Tf,Pmax,Pk,O){
+  const prg=prgOku();
+  if(!prg.length){$('enerji').innerHTML='<p>Pişirme programı girilmedi (Pişirme penceresinden segment ekleyin).</p>';return null;}
+  const sm=simule(g,Tf,v('m'),prg,Pmax),nom=sm.nom,kWh=sm.Ein/3.6e6,fy=v('fiyat');
+  if(nom.Tm>Tf+0.5)O.push(['err',`Pişirme programının en yüksek sıcaklığı (${f(nom.Tm,0)} °C), fırının maks. sıcaklığından (${f(Tf,0)} °C) yüksek.`]);
+  else if(nom.Tm<Tf-0.5)O.push(['bil',`Pişirme programı ${f(nom.Tm,0)} °C'ye çıkıyor; fırın ${f(Tf,0)} °C için boyutlandırıldı. Enerji ve süre programa göre hesaplandı.`]);
+  if(sm.yetersiz)O.push(['err',`Pişirme programı tamamlanamıyor: fırın ${f(sm.Tk,0)} °C'de kalıyor; bu sıcaklıkta ısıtıcı gücü (${f(Pmax(sm.Tk)/1000,1)} kW) ısı kaybına eşitleniyor. <b>Öneri:</b> gücü artırın veya yalıtımı kalınlaştırın.`]);
+  else if(isFinite(nom.tMax)&&sm.tUlas>nom.tMax*3600*1.1+900)O.push(['uy',`Program ${f(nom.Tm,0)} °C'ye ${saat(nom.tMax*3600)}'da ulaşmayı istiyor; bu güçle ${saat(sm.tUlas)} sürüyor (fırın ${saat(sm.tTam)} tam güçte çalışıyor). <b>Öneri:</b> rampaları yavaşlatın veya gücü artırın.`]);
+  const row=(a,x,u)=>`<tr><td>${a}</td><td class="v">${x}</td><td>${u||''}</td></tr>`;
+  let h='<h3>Program ve süre</h3><table>'+
+    row('Programın nominal süresi',isFinite(nom.top)?saat(nom.top*3600):'tam güç segmenti var','')+
+    row('Benzetimde program süresi',sm.yetersiz?'tamamlanamadı':saat(sm.t),'')+
+    row(`${f(nom.Tm,0)} °C'ye ulaşma: program · benzetim`,`${isFinite(nom.tMax)?saat(nom.tMax*3600):'—'} · ${saat(sm.tUlas)}`,'')+
+    row('Tam güçte çalışma süresi',saat(sm.tTam),'')+
+    row('Kullanılabilir güç (soğuk → sıcak)',`${f(Pmax(20)/1000,2)} → ${f(Pmax(nom.Tm)/1000,2)}`,'kW')+'</table>';
+  h+='<h3>Enerji ve maliyet (bir pişirme)</h3><table>'+
+    row('Toplam elektrik enerjisi',`<b>${f(kWh,1)}</b>`,'kWh')+
+    row('— ürün ve raflara',f(sm.Esarj/3.6e6,1),'kWh')+
+    row('— astarda depolanan (program sonunda)',f(sm.Ed/3.6e6,1),'kWh')+
+    row('— dışarıya kaybolan',f(sm.Eloss/3.6e6,1),'kWh')+
+    row('Ortalama güç',f(kWh/(sm.t/3600),2),'kW')+
+    row('Maliyet',fy>0?`<b>${f(kWh*fy,0)}</b>`:'birim fiyat girin','TL')+'</table>';
+  h+='<h3>Sıcaklık ve güç eğrisi</h3>'+grafik(sm,Pk);
+  h+='<h3>Segmentler</h3><table><tr><th>#</th><th style="text-align:right">Hız</th><th style="text-align:right">Hedef</th><th style="text-align:right">Bekleme</th><th style="text-align:right">Rampa: program</th><th style="text-align:right">Rampa: benzetim</th></tr>'+
+    prg.map((x,i)=>`<tr><td>${i+1}</td><td class="v">${x.r>0?f(x.r,0)+' °C/sa':'tam güç'}</td><td class="v">${f(x.T,0)} °C</td><td class="v">${f(x.h,0)} dk</td><td class="v">${isFinite(nom.seg[i])?saat(nom.seg[i]*3600):'—'}</td><td class="v">${saat(sm.segT[i])}</td></tr>`).join('')+'</table>';
+  $('enerji').innerHTML=h;
+  return sm;
+}
+
+/* ---------- 7c. Kanthal Super (MoSi2) ve Globar SD (SiC) — eski firin_hesap.html'den taşındı ---------- */
+const MO_RHO={T:[20,400,800,1000,1200,1400,1600,1700,1800],r:[0.35,0.80,1.60,2.00,2.45,2.90,3.35,3.55,3.75]}; // 1800: doğrusal uzatma
+const MO_SIZE={'3/6':{d:3,I:75,a:20},'4/9':{d:4,I:115,a:20},'6/12':{d:6,I:200,a:25,an:50},'9/18':{d:9,I:365,a:40,an:60},'12/24':{d:12,I:560,a:null}};
+const MO_ENV={'1700':{T:[925,1460,1700],p:[30,22.5,0],tmax:1700},'1800':{T:[925,1460,1700,1800],p:[30,22.5,16,0],tmax:1800}};
+const MO_EPS=0.587; // Kanthal Super örneğine kalibre (14,4 W/cm², 1300 → 1525 °C)
+const SIC_ENV={T:[1200,1300,1400,1450,1500,1550,1600],p:[15,12.2,8.7,7.3,5.9,4.6,3.0]};
+const SIC_EPS=0.90; // Globar iki örneğinden (1400+5→1450; 1100+6→1200)
+const SIGMA=5.67e-12; // W/(cm²·K⁴)
+const teRad=(ps,Tf,eps)=>-273+Math.pow(ps/(eps*SIGMA)+Math.pow(Tf+273,4),0.25);
+const BADGE={ok:'<span class="b ok">Doğrulandı</span>',kos:'<span class="b kos">Koşullu</span>',gen:'<span class="b gen">Genel fizik</span>',usr:'<span class="b usr">Kullanıcı</span>'};
+function tbl(rows){return '<table><tr><th>Büyüklük</th><th style="text-align:right">Değer</th><th>Birim</th><th style="text-align:right">Durum / kaynak</th></tr>'+rows.map(r=>r.h?`<tr><td colspan="4" style="background:#f3f1ec;font-weight:600">${r.h}</td></tr>`:`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td class="u">${r[2]||''}</td><td class="s">${r[3]?BADGE[r[3]]:''}${r[4]?'<span class="src">'+r[4]+'</span>':''}</td></tr>`).join('')+'</table>';}
+function hesapMo(P,Tf,b,th,U){
+  const g=s('moSinif'),sz=MO_SIZE[s('moBoy')],Le=v('moLe'),N=Math.max(1,Math.round(v('moN')));
+  const A=Math.PI*(sz.d/10)*(2*Le/10),Pel=P/N,ps=Pel/A;
+  const env=MO_ENV[g],psMax=ip(env.T,env.p,Tf),Nmin=Math.ceil(P/(psMax*A));
+  const Te=teRad(ps,Tf,MO_EPS),rho=ip(MO_RHO.T,MO_RHO.r,Te);
+  const Rel=rho*4*(2*Le/1000)/(Math.PI*sz.d*sz.d),Uel=Math.sqrt(Pel*Rel),Iel=Math.sqrt(Pel/Rel);
+  const R20=0.35*4*(2*Le/1000)/(Math.PI*sz.d*sz.d);
+  const Nf=N/b.faz,dizi=Nf*Uel;
+  if(Tf>=env.tmax)U.push(['err',`Fırın sıcaklığı Super ${g} maks. eleman sıcaklığına (${env.tmax} °C) eşit veya üstünde.`]);
+  if(ps>psMax)U.push(['err',`Yüzey yükü ${f(ps,1)} W/cm² > zarf ${f(psMax,1)} W/cm². En az ${Nmin} eleman veya daha uzun Le gerekir.`]);
+  if(Te>env.tmax)U.push(['err',`Tahmini eleman sıcaklığı ${f(Te,0)} °C > ${env.tmax} °C.`]);
+  if(Te>1600)U.push(['uy','Eleman sıcaklığı > 1600 °C: seramik destekler eleman sıcaklığını ≤ 1600 °C ile sınırlar.']);
+  if(Iel>sz.I)U.push(['err',`Eleman akımı ${f(Iel,0)} A > ${s('moBoy')} için maks. sürekli akım ${sz.I} A.`]);
+  if(!Number.isInteger(Nf))U.push(['err',`Eleman sayısı (${N}) faz sayısına (${b.faz}) tam bölünmüyor.`]);
+  U.push(['uy',`MoSi2 soğuk direnci sıcak direncin ~1/${f(Rel/R20,0)}'i. Tam gerilimle ilk anda ~${f(Rel/R20,0)}× akım çeker. Akım sınırlamalı ve rampalı tristör ya da kademeli trafo ZORUNLUDUR.`]);
+  U.push(['bil',`Termokupl: ${Tf>1400?'Tip B (1500 °C sürekli / 1800 aralıklı)':'Tip S/R (1400 °C sürekli / 1650 aralıklı)'}. Tip K yalnız 1200 °C'ye kadar kararlıdır.`]);
+  const e=Math.max(Le/20,Le>1000?50:15);
+  const rows=[{h:`${N} × Kanthal Super ${g}, ${s('moBoy')}, Le = ${f(Le,0)} mm (U tipi)`},
+    ['Eleman başına güç',f(Pel/1000,3),'kW','gen',''],
+    ['Isıtma bölgesi yüzeyi (2 bacak)',f(A,1),'cm²','gen','π·d·2Le'],
+    ['Yüzey yükü',f(ps,2),'W/cm²','ok','Kanthal Super'],
+    ['Maks. yük zarfı (fırın '+f(Tf,0)+' °C)',f(psMax,1),'W/cm²','kos','Kanthal Super grafiği'],
+    ['Gereken min. eleman sayısı (zarfa göre)',Nmin,'adet','kos',''],
+    ['Tahmini eleman sıcaklığı Te',f(Te,0),'°C','kos','örneğe kalibre'],
+    ['ρ(Te)',f(rho,3),'Ω·mm²/m','ok','Kanthal Super diyagramı'],
+    ['Eleman sıcak direnci',f(Rel,4),'Ω','ok','r = 4ρl/(πd²)'],
+    ['Eleman gerilimi · akımı',`${f(Uel,2)} V · ${f(Iel,1)} A`,'','ok',''],
+    ['Maks. sürekli akım ('+s('moBoy')+')',sz.I,'A','ok','Kanthal Super'],
+    ['Soğuk/sıcak direnç oranı',`1 : ${f(Rel/R20,1)}`,'','ok','Kanthal Super'],
+    {h:'Güç kaynağı'},
+    [`Faz başına ${f(Nf,1)} eleman seri → dizi gerilimi`,f(dizi,1),'V','gen',''],
+    ['Şebeke yük faz gerilimi',f(b.Uel,1),'V','gen',''],
+    ['Önerilen trafo gücü (fırın gücü +%15; kaynak aralığı %10–20)',f(P*1.15/1000,1),'kVA','ok','Kanthal Super'],
+    {h:'Yerleşim'},
+    ['Duvar mesafesi e ≥ Le/20',f(e,0),'mm','ok','Kanthal Super'],
+    ['Taban mesafesi h ≥ Le/20',f(Le/20,0),'mm','ok','Kanthal Super'],
+    ['Bacak aralığı a (min. / normal)',sz.a?`${sz.a}${sz.an?' / '+sz.an:''}`:'katalog','mm','ok','Kanthal Super'],
+    ['Duvar yükü P/A_iç (Kanthal: 50–175 kW/m²)',f(P/th.Ain/1000,1),'kW/m²','ok','Kanthal Super']];
+  if(Math.abs(dizi-b.Uel)/b.Uel>0.1)U.push(['bil',`Dizi gerilimi (${f(dizi,0)} V) şebeke faz gerilimiyle (${f(b.Uel,0)} V) uyumsuz: ara trafo kullanılmalı veya seri/paralel düzen değiştirilmeli.`]);
+  return {rows,ad:`Kanthal Super ${g}`,alt:`${N} eleman · ${s('moBoy')} · Le ${f(Le,0)} mm`,ps,Te,I:Iel,trafo:true};
+}
+function hesapSic(P,Tf,b,th,U){
+  const D=v('sicD'),B=v('sicB'),N=Math.max(1,Math.round(v('sicN'))),Rn=v('sicR'),ns=Math.max(1,Math.round(v('sicSeri'))),rez=(v('sicRez')||0)/100,rt=v('sicRT')||1;
+  const A=Math.PI*(D/10)*(B/10),Pel=P/N,ps=Pel/A,psMax=Tf<=1200?15:ip(SIC_ENV.T,SIC_ENV.p,Tf),Te=teRad(ps,Tf,SIC_EPS);
+  const Nf=N/b.faz,np=Nf/ns,Rnet=ns*Rn/np,Pph=P/b.faz;
+  const U0=Math.sqrt(Pph*Rnet),Umax=U0*(1+rez),Rmin=Rnet*0.85*rt,Imax=Math.sqrt(Pph/Rmin),Umin=Math.sqrt(Pph*Rmin);
+  const Pfull=b.Uel*b.Uel/Rnet,oran=Pph/Pfull,Ithy=b.Uel/Rmin,psFull=(Pfull/Nf)/A;
+  if(Tf>1600)U.push(['err','Globar SD havada en fazla 1600 °C fırın sıcaklığı içindir.']);
+  if(ps>psMax)U.push(['err',`Yüzey yükü ${f(ps,1)} W/cm² > maks. ${f(psMax,1)} W/cm². En az ${Math.ceil(P/(psMax*A))} eleman veya daha uzun sıcak bölge gerekir.`]);
+  if(ps<3)U.push(['uy','Yüzey yükü < 3 W/cm² (Globar min. önerisi). Yalnız yeterli gerilim varsa mümkündür.']);
+  else if(ps>8)U.push(['bil','Yüzey yükü tipik 3–8 W/cm² aralığının üstünde. Ömür için mümkün olan en düşük yük önerilir.']);
+  if(Te>1625)U.push(['err',`Tahmini eleman sıcaklığı ${f(Te,0)} °C > 1625 °C (temiz kuru hava sınırı).`]);
+  if(Te<900)U.push(['uy','Eleman sıcaklığı 900 °C altında; yüzey yükü en az 900 °C eleman sıcaklığı sağlayacak şekilde seçilmelidir.']);
+  if(ns>4)U.push(['err','Seri eleman sayısı en fazla 4 olmalı.']);
+  if(Tf>1400&&ns>2)U.push(['err','1400 °C üstünde seri eleman sayısı en fazla 2 olmalı.']);
+  if(!Number.isInteger(np))U.push(['err',`Faz başına ${f(Nf,1)} eleman, ${ns} seri ile tam kollara bölünmüyor.`]);
+  if(Umax>b.Uel)U.push(['uy',`Rezervli maks. gerilim (${f(Umax,0)} V), şebeke yük faz geriliminden (${f(b.Uel,0)} V) yüksek: kademeli trafo veya trafo + tristör gerekir.`]);
+  if(psFull>15)U.push(['uy',`Hızlı çevrim (burst) kullanılırsa tam şebeke çevriminde eleman yükü ${f(psFull,1)} W/cm² > 15 W/cm². Burst için bağlantıyı değiştirin veya faz açılı kontrol kullanın.`]);
+  if(Tf>=1400)U.push(['bil','≥ 1400 °C\'de sürekli çalışma önerilir; kısa duruşlarda fırını ~900 °C\'de bekletin.']);
+  U.push(['bil','SiC: tristör geri beslemesi yalnız V² (gerilim) modunda olmalı; akım veya güç modu soğuk başlangıçta elemana zarar verebilir. Su buharı elemanlara kalıcı zarar verir; yeni tuğla astarlı fırında ilk takım sırlı eleman kullanın.']);
+  const rows=[{h:`${N} × Globar SD Ø${D} mm, sıcak bölge ${B} mm, R = ${f(Rn,2)} Ω (katalog)`},
+    ['Eleman başına güç',f(Pel/1000,3),'kW','gen',''],
+    ['Sıcak bölge yüzeyi π·D·B',f(A,1),'cm²','ok','Globar'],
+    ['Yüzey yükü',f(ps,2),'W/cm²','ok','Globar'],
+    ['Maks. önerilen yük (havada, '+f(Tf,0)+' °C)',f(psMax,1),'W/cm²','ok','Globar grafiği ±0,5'],
+    ['Tahmini eleman sıcaklığı Te',f(Te,0),'°C','ok','Globar örneklerine kalibre'],
+    {h:`Faz başına ağ: ${f(np,2)} paralel kol × ${ns} seri`},
+    ['Ağ direnci (nominal)',f(Rnet,3),'Ω','gen',''],
+    ['Faz gücü',f(Pph/1000,2),'kW','gen',''],
+    ['Tam güç gerilimi (yeni eleman) U = √(W·R)',f(U0,1),'V','ok','Globar'],
+    ['Rezervli maks. gerilim (+'+f(rez*100,0)+' %)',f(Umax,1),'V','ok','Globar'],
+    ['Min. ağ direnci (−%15 × R/T '+f(rt,2)+')',f(Rmin,3),'Ω','ok','Globar'],
+    ['Maks. sekonder akım √(W/R_min)',f(Imax,1),'A','ok','Globar'],
+    ['Min. gerekli gerilim √(W·R_min)',f(Umin,1),'V','ok','Globar'],
+    ['Trafo kademe adımı ≤ %7·U',f(0.07*U0,1),'V','ok','Globar'],
+    {h:'Alternatifler'},
+    ['Doğrudan şebeke: yeni elemanda güç oranı',f(Pfull/Pph,2),'×','ok','Globar'],
+    ['Hızlı çevrim tristör: açma oranı (yeni eleman)',f(Math.min(oran,1)*100,0),'%','ok','Globar'],
+    ['Hızlı çevrim tristör akım değeri U/R_min',f(Ithy,1),'A','ok','Globar'],
+    {h:'Yerleşim'},
+    ['Merkezler arası min. 2D (tercih 2,5–3D)',`${f(2*D,0)} (${f(2.5*D,0)}–${f(3*D,0)})`,'mm','ok','Globar'],
+    ['Merkez–refrakter 1,5D · merkez–şarj 2D',`${f(1.5*D,0)} · ${f(2*D,0)}`,'mm','ok','Globar']];
+  if(Tf>1100&&Pfull>=Pph)U.push(['bil','Doğrudan şebeke bağlantısı normalde < 1100 °C (seyrek kullanılan çevrimsel fırında ≤ 1300 °C) ile sınırlıdır.']);
+  return {rows,ad:'Globar SD (SiC)',alt:`${N} eleman · Ø${D} mm · B ${B} mm`,ps,Te,I:Imax,trafo:false};
+}
+
+/* ---------- 7d. Ortak uyarılar ve mesaj listesi ---------- */
+function ortakMesaj(g,Tf,O){
+  yalOzet(g);
+  const gs=yalGrup(g),cok=gs.length>1;
+  gs.forEach(gr=>gr.L.forEach((l,i)=>{const n=(cok?gr.ad+' yalıtımı, ':'Yalıtım ')+(i+1)+'. katman';
+    if(l.Th>l.Tmax&&l.Th<=l.Tmax+50)O.push(['uy',`${n} (${l.ad}) sıcak yüzü ≈ ${f(l.Th,0)} °C, sınıflandırma sıcaklığını ${f(l.Th-l.Tmax,0)} °C aşıyor. Piyasada bu kadar aşım uygulanıyor (ör. L&L: 1260 °C sınıfı K23 tuğla 1290 °C'de), ancak tuğla çekmesi ve ömür kısalması beklenir. <b>Öneri:</b> iç yüzde bir üst sınıf malzeme.`]);
+    else if(l.Th>l.Tmax)O.push(['err',`${n} (${l.ad}) sıcak yüzü ≈ ${f(l.Th,0)} °C; malzeme sınırı ${f(l.Tmax,0)} °C. <b>Öneri:</b> ${i===0?'iç yüzde daha yüksek sınıflı malzeme kullanın (ör. JM26/JM28 veya 1426 °C elyaf)':'önceki katmanı kalınlaştırın veya bu katmanı daha yüksek sınıflı malzemeyle değiştirin'}.`]);
+    else if(l.Tmax<9999&&l.Tmax-l.Th<50)O.push(['uy',`${n} sınırına yakın çalışıyor (${f(l.Th,0)} / ${f(l.Tmax,0)} °C). Elyaflarda sürekli kullanım sınırı, sınıflandırma sıcaklığından 80–150 °C düşüktür.`]);
+  }));
+  if(g.bos)O.push(['err','Yalıtım katmanı olmayan yüzey var (duvar, tavan veya taban). Her yüzeye en az bir katman girin.']);
+  if(g.grp.some(x=>x.L.some(l=>l.kay==='t3')))O.push(['bil','JM tuğla ısıl iletkenlikleri tedarikçi verisidir (Koşullu). Kesin hesap için tuğla üreticisinin datasheet değerlerini “Kullanıcı tanımlı” katmanla girin.']);
+  if(g.oto&&g.Tdis>80)O.push(['uy',`Dış yüzey yaklaşık ${f(g.Tdis,0)} °C olabilir. <b>Öneri:</b> daha kalın yalıtım; bu aynı zamanda gereken gücü düşürür.`]);
+  if(s('thK')==='prg'&&!isFinite(prgNominal(prgOku()).tMax))O.push(['uy','Programda en yüksek sıcaklığa kadar tam güç (hızı boş) segmenti olduğundan ısınma süresi programdan alınamadı; elle girilen değer kullanıldı.']);
+  if(g.G.sk!=='kare')O.push(['bil',`${SKAD[g.G.sk][0].toLocaleUpperCase('tr-TR')+SKAD[g.G.sk].slice(1)} fırın: iç çap ${f(v('W'),0)} mm${g.G.sk==='sek'?' (düz kenarlar arası)':''} · iç hacim ${f(g.hacim,0)} L · iç yüzey ${f(g.Ain,2)} m².`]);
+  const ref=piyasaRef(g.hacim,Tf);
+  if(ref){const oran=g.P/1000/ref.P;
+    O.push([oran>1.4||oran<0.6?'uy':'bil',`Piyasa karşılaştırması: aynı hacimdeki ${ref.ad} ≈ ${f(ref.P,1)} kW kurulu güç. Bu fırının gücü bunun ${f(oran,2)} katı.${oran>1.4||oran<0.6?' Isınma süresi, ürün kütlesi ve yalıtım girdilerini kontrol edin.':''}`]);}
+  O.push(['bil','Kablo kesiti, sigorta tipi, topraklama ve emniyet devresi yetkili elektrik mühendisince TS HD 60364 ve ilgili standartlara göre belirlenmelidir.']);
+  return ref;
+}
+function mesajYaz(O){
+  const ord={err:0,uy:1,ok:2,bil:3};O.sort((a,c)=>ord[a[0]]-ord[c[0]]);
+  const li=o=>`<li class="${o[0]}">${o[1]}</li>`,ana=O.filter(o=>o[0]!=='bil'),bil=O.filter(o=>o[0]==='bil');
+  $('oner').innerHTML=ana.map(li).join('')||'<li class="ok">Sorun bulunmadı.</li>';
+  $('bilgi').innerHTML=bil.map(li).join('');$('bilSay').textContent=bil.length;
+  advSay();
+}
+const ebat=()=>s('sek')==='kare'?`${f(v('W')/10,0)} × ${f(v('H')/10,0)} × ${f(v('D')/10,0)} cm`:`Ø ${f(v('W')/10,0)} × ${f(v('H')/10,0)} cm (${SKAD[s('sek')]})`;
+
+/* ---------- 7e. MoSi2 / SiC ekranı ---------- */
+function calisEl(et){
+  const g=guc(),P=g.P,Tf=v('Tf'),O=[],Ug=+s('ger'),Un=Ug===400?230:220,bg=s('bag'),k3=Math.sqrt(3);
+  const b=s('seb')==='1f'?{faz:1,U:Un,Uel:Un,ad:`1 faz ${Un} V`}:bg==='D'?{faz:3,U:Ug,Uel:Ug,ad:`3 faz ${Ug} V üçgen`}:{faz:3,U:Ug,Uel:Ug/k3,ad:`3 faz ${Ug} V yıldız`};
+  if(s('seb')==='3f'&&bg==='2F')O.push(['uy','İki faz arası bağlantı yalnız tel ısıtıcılar içindir; yıldız bağlantıyla hesaplandı.']);
+  const el=et==='mosi2'?hesapMo(P,Tf,b,{Ain:g.Ain},O):hesapSic(P,Tf,b,{Ain:g.Ain},O);
+  if(s('kon')==='kontaktor')O.push(['err',et==='mosi2'?'MoSi2 aç-kapa kontaktörle doğrudan sürülmemeli; akım sınırlı tristör ya da kademeli trafo kullanın.':'SiC için değişken gerilimli kaynak (trafo/tristör) önerilir. Doğrudan şebeke yalnız sınırlı durumlarda kullanılır.']);
+  if(Tf<=1300)O.push(['bil',`${f(Tf,0)} °C için Kanthal tel de kullanılabilir; tel ısıtıcı daha basit ve ucuzdur.`]);
+  const ref=ortakMesaj(g,Tf,O);
+  const Ih=b.faz===1?P/b.U:P/(k3*b.U),Ib=el.trafo?Ih*1.15:Ih,In=IN.find(x=>x>=Ib)||'—';
+  const sm=enerjiCalis(g,Tf,()=>P,P,O);
+  mesajYaz(O);
+  $('hero').innerHTML=`
+    <div class="main"><span>Isıtıcı eleman</span><b>${el.ad}</b><small>${el.alt}</small></div>
+    <div><span>Elektrik gücü</span><b>${f(P/1000,2)} kW</b><small>${g.oto?'ısıl hesap':'kullanıcı'}</small></div>
+    <div><span>Hat akımı</span><b>${f(Ih,1)} A</b><small>${b.ad}</small></div>
+    <div><span>Yüzey yükü</span><b>${f(el.ps,2)} W/cm²</b><small>eleman sıcaklığı ≈ ${f(el.Te,0)} °C</small></div>
+    <div><span>Özgül güç</span><b>${f(P/1000/g.hacim,3)} kW/L</b><small>iç hacim ${f(g.hacim,0)} L</small></div>`+
+    (sm?`<div><span>Bir pişirme</span><b>${f(sm.Ein/3.6e6,sm.Ein<3.6e7?1:0)} kWh</b><small>${v('fiyat')>0?f(sm.Ein/3.6e6*v('fiyat'),0)+' TL · ':''}${sm.yetersiz?'program tamamlanamıyor':saat(sm.t)}</small></div>`:'');
+  $('ozet').innerHTML='<p><b>Ebat:</b> '+ebat()+'</p>'+tbl(el.rows);
+  $('sema').innerHTML='<p>Elektrik şeması ve yerleşim planı yalnız Kanthal tel ısıtıcılar için çizilir. '+(el.trafo?'MoSi2 elemanlar akım sınırlamalı tristör ve/veya trafo ile beslenir; ':'SiC elemanlar V² geri beslemeli tristör ve/veya kademeli trafo ile beslenir; ')+'ayrıntılar İmalat özeti tablosundadır.</p>';
+  $('yer').innerHTML='<p>Yerleşim kuralları (duvar mesafesi, eleman aralığı) İmalat özeti tablosundadır.</p>';$('yerTab').innerHTML='';
+  const row=(a,x,u)=>`<tr><td>${a}</td><td class="v">${x}</td><td>${u||''}</td></tr>`;
+  $('detay').innerHTML='<table>'+row('İç hacim · iç yüzey',`${f(g.hacim,0)} L · ${f(g.Ain,2)} m²`,'')+row('Sürekli ısı kaybı',f(g.Q/1000,2),'kW')+
+    row('Depolanan ısı (astar + ürün)',f(g.E/3.6e6,1),'kWh')+'</table>';
+  $('elek').innerHTML='<table>'+row('Isıl hesap gücü (×1,2 emniyet)',f(g.Pa/1000,2),'kW')+row('Kullanılan güç',f(P/1000,2),'kW')+
+    row('Özgül güç',`${f(P/1000/g.hacim,3)} kW/L`,'')+(ref?row('Piyasa referansı (aynı hacim)',`${f(ref.P,1)} kW · oran ${f(P/1000/ref.P,2)}`,''):'')+
+    row('Bağlantı',b.ad,'')+row('Hat akımı I_B',f(Ih,1),'A')+(el.trafo?row('Tasarım akımı (trafo +%15)',f(Ib,1),'A'):'')+
+    row('Ana sigorta önerisi (I_n ≥ I_B, mühendis onayı)',In,'A')+'</table>';
+  $('alt').innerHTML='';$('hAlt').classList.add('hide');
+}
+
+/* ---------- 7. Ekrana yaz (Kanthal tel) ---------- */
+function calis(){
+  gorunum();
+  if(s('thK')==='prg'){const n=prgNominal(prgOku());if(isFinite(n.tMax)&&n.tMax>0)$('th').value=+n.tMax.toFixed(2);}
+  if(s('elTip')!=='tel'){calisEl(s('elTip'));return;}
+  $('hAlt').classList.remove('hide');
+  const r=sec(),b=r.best,t=b.t,y=b.y,O=[],k3=Math.sqrt(3);
+  const PhT=t.Ph*b.N,PcT=t.Pc*b.N;
+  const Ub=b.b==='1f'?r.Un:r.Ug, Ih=b.faz===1?PhT/Ub:PhT/(k3*r.Ug), Ic=b.faz===1?PcT/Ub:PcT/(k3*r.Ug);
+  r.In=IN.find(x=>x>=Ic)||'—';
+  const topL=t.L*b.N,topG=t.G*b.N;
+  const du=0.4*Math.cbrt(t.I*t.I),duS=STD.find(x=>x>=du-1e-9)||Math.ceil(du*2)/2,cikL=r.g.top*1000+150;
+  const cikG=2*b.N*r.al.gam*Math.PI*duS*duS/4*cikL/1000;
+  const bagAd=b.b==='1f'?`1 faz ${r.Un} V`:b.b==='2F'?`L1–L2 arası ${r.Ug} V`:b.b==='Y'?`3 faz ${r.Ug} V yıldız`:`3 faz ${r.Ug} V üçgen`;
+  const pv=r.P/1000/(r.g.hacim/1000);
+
+  const ref=ortakMesaj(r.g,r.Tf,O);
+  const yuksek=r.Tf>1300&&r.Tf<=1400&&r.ak==='APM'&&r.mk==='C';
+  if(r.Tf>1400)O.push(['err',`${f(r.Tf,0)} °C için Kanthal tel uygun değildir. <b>Öneri:</b> 1600 °C'ye kadar SiC (Globar SD), 1600 °C üstü için MoSi2 (Kanthal Super). Elektrik penceresinde “Isıtıcı eleman” olarak SiC veya MoSi2 seçin.`]);
+  else if(r.Tf>1300&&!yuksek)O.push(['err',`1300 °C üstünde yalnız Kanthal APM, seramik tüp üstünde kullanılabilir. Alaşımı “Otomatik” veya APM, montajı “Otomatik” veya tüp seçin.`]);
+  if(yuksek)O.push(['uy',`${f(r.Tf,0)} °C: Kanthal yüzey yükü diyagramı 1300 °C'de biter; izin verilen yüzey yükü (${f(t.psMax,2)} W/cm²) son aralığın uzatılmasıyla bulundu (Koşullu). Piyasada bu sınıfta tel ısıtmalı fırınlar üretiliyor (Nabertherm N/H 1340 °C, LH/NT/W ../14 1400 °C). Tel üreticisinin onayını alın.`]);
+  if(r.Tf>MON[r.mk].sis&&!yuksek&&r.Tf<=1300)O.push(['err',`${MON[r.mk].ad} için Kanthal sınırı ${MON[r.mk].sis} °C. Seramik tüp üstü montajı seçin.`]);
+  if(r.ak!=='APM'&&r.Tf>r.al.tmax-100)O.push(['uy',`${r.al.ad} bu sıcaklık için sınırda. Kanthal APM önerilir.`]);
+  if(s('alas')==='oto')O.push(['ok',`Alaşım otomatik seçildi: <b>${r.al.ad}</b> (${r.Tf<=1200?'≤ 1200 °C için standart FeCrAl':'1200 °C üstünde daha kararlı form ve uzun ömür için APM'}).`]);
+  if(b.neden.length)O.push(['uy','En iyi seçenekte bile sorun var: '+b.neden.join(', ')+'. Aşağıdaki önerilere bakın.']);
+  if(s('cap')==='oto'){
+    if(t.d<3&&!r.lab)O.push(['uy',`Tel Ø${f(t.d,2)} mm, Kanthal'ın endüstriyel fırın için önerdiği min. Ø3 mm'den ince. <b>Öneri:</b> devre sayısını azaltın veya yıldız bağlantı kullanın.`]);
+    if(t.d<1.5&&r.lab)O.push(['uy',`Tel Ø${f(t.d,2)} mm çok ince; ömür kısalır. <b>Öneri:</b> gücü düşürün veya 1 devre kullanın.`]);
+  }
+  if(t.ps>t.psMax*1.005)O.push(['err',`Ø${f(t.d,2)} mm telde yüzey yükü ${f(t.ps,2)} W/cm²; izin verilen ${f(t.psMax,2)} W/cm². <b>Öneri:</b> daha kalın tel seçin veya tel çapını “Otomatik” yapın.`]);
+  if(y.bos)O.push(['err',`${b.N} devre için yalnız ${y.rows.length} sıra var. <b>Öneri:</b> yüzey ekleyin veya sıra sayısını artırın.`]);
+  else if(y.minAdim<t.sp)O.push(['err',`Spiraller sıralara sığmıyor: sarım adımı ${f(y.minAdim,1)} mm, en az ${f(t.sp,1)} mm (${MON[r.mk].ks}·d) olmalı. <b>Öneri:</b> sıra sayısını artırın, taban/kapak ekleyin veya sarma borusunu büyütün.`]);
+  if(y.aralik<1.5*t.Dc)O.push(['uy',`Duvar sıra aralığı ${f(y.aralik,0)} mm; spiral dış çapının 1,5 katından (${f(1.5*t.Dc,0)} mm) küçük.`]);
+  if(y.zDen>0.15)O.push(['uy',`Aynı bölgedeki devrelere düşen sıra boyları %${f(y.zDen*100,0)} farklı; duvar ısınması dengesiz olabilir. <b>Öneri:</b> duvar/taban sıra sayısını değiştirin.`]);
+  if(!t.DmOto&&t.Dc/t.d>MON[r.mk].kD*1.25)O.push(['uy',`Sarma borusu Ø${f(t.Dm,0)} mm ile spiral D/d = ${f(t.Dc/t.d,1)}. Kanthal yüzey yükü tablosu D ≈ ${MON[r.mk].kD}·d spiraller içindir; daha büyük D/d'de spiral ısındıkça sarkabilir ve tel sıcaklığı tablodan yüksek olur. <b>Öneri:</b> yüzey yükü hedefini “Uzun ömür” seçin veya daha ince boru kullanın.`]);
+  if(t.DmOto)O.push(['ok',`Sarma borusu önerisi: <b>Ø${f(t.Dm,1)} mm</b> (spiral dış çapı ${f(t.Dc,1)} mm ≈ ${MON[r.mk].kD}·d).`]);
+  if(r.soguk)O.push(['bil',`Güç soğuk dirençle (R20) tanımlandı: ${f(PcT/1000,1)} kW soğuk fırında çekilir; ${f(r.Tf,0)} °C'de güç ≈ ${f(PhT/1000,1)} kW'a düşer (Ct = ${f(t.ct,3)}). Kanthal yöntemi sıcak direnci esas alır.`]);
+  else O.push(['bil',`Güç, fırın sıcaklığında ${f(PhT/1000,1)} kW olacak şekilde sıcak dirençle hesaplandı. Soğuk fırında ilk güç ≈ ${f(PcT/1000,1)} kW.`]);
+  if(b.z>1)O.push(['ok',`Fırın ${b.z} ısıtma bölgesine ayrıldı (üst / alt). Her bölgenin ayrı termokuplu ve anahtarlama elemanı vardır; taban telleri alt bölgededir.`]);
+  if(r.onoff)O.push(['bil','Kontaktörlü (aç-kapa) kontrolde Kanthal, yüzey yükünü yaklaşık %20 düşürmeyi önerir. Bu düşüş hesaba katıldı.']);
+  const dy=r.P/r.g.Ain/1000;if(dy>MON[r.mk].duvar)O.push(['uy',`Duvar yükü ${f(dy,1)} kW/m², Kanthal'ın ${MON[r.mk].ad} için verdiği ${MON[r.mk].duvar} kW/m² değerini aşıyor.`]);
+  if(b.b==='2F')O.push(['uy',`Isıtıcılar yalnız iki faza (L1–L2) bağlı: bu fazlarda ${f(Ic,1)} A, L3 yüksüz. Küçük fırınlarda piyasada yaygındır (Nabertherm: 'heating only between two phases'); şebeke dengesizliği için dağıtım şirketi kuralına bakın.`]);
+  if(b.b==='1f'&&Ic>32)O.push(['uy',`1 fazda ${f(Ic,0)} A çekiliyor. <b>Öneri:</b> 3 faz besleme.`]);
+  if(b.faz===3)O.push(['ok',`Yük üç faza eşit dağıtıldı (${b.N} devre; her bölgede faz başına ${b.n}).`]);
+  if(!r.lab&&s('seb')==='3f'&&s('cap')==='oto'&&t.d<3&&r.P<=7360){const t1=telTasarim(r.P,r.Un,r.al,r.mk,r.Tf,{onoff:r.onoff,soguk:r.soguk,kOm:r.kOm,Dm:v('boru'),dFix:0});
+    if(t1.d>t.d)O.push(['uy',`Bu güçte 3 faz beslemede tel ince kalıyor (Ø${f(t.d,2)} mm). <b>Öneri:</b> 1 faz ${r.Un} V seçilirse tel Ø${f(t1.d,2)} mm olur (akım ${f(r.P/r.Un,1)} A).`]);}
+  const sm=enerjiCalis(r.g,r.Tf,T=>PcT/ip(r.al.ctT,r.al.ct,Math.min(T+100,r.al.tmax)),PcT,O);
+  mesajYaz(O);
+
+  $('hero').innerHTML=`
+    <div class="main"><span>Seçilen tel</span><b>${r.al.ad}</b><small>Ø ${f(t.d,2)} mm · kesit ${f(t.q,2)} mm²</small></div>
+    <div><span>Tel uzunluğu</span><b>${f(topL,1)} m</b><small>${b.N} devre × ${f(t.L,2)} m</small></div>
+    <div><span>Tel kütlesi (toplam)</span><b>${f(topG,2)} kg</b><small>+ çıkış teli ≈ ${f(cikG/1000,2)} kg</small></div>
+    <div><span>Elektrik gücü</span><b>${f(r.P/1000,2)} kW</b><small>${r.soguk?'soğuk direnç (etiket)':'fırın sıcaklığında'} · ${r.g.oto?'ısıl hesap':'kullanıcı'}</small></div>
+    <div><span>Hat akımı (en yüksek)</span><b>${f(Ic,1)} A</b><small>${bagAd} · sıcakta ${f(Ih,1)} A</small></div>
+    <div><span>Toplam sipir</span><b>${f(y.sipir,0)}</b><small>sarma borusu Ø${f(t.Dm,t.DmOto?1:0)} mm</small></div>`+
+    (sm?`<div><span>Bir pişirme</span><b>${f(sm.Ein/3.6e6,sm.Ein<3.6e7?1:0)} kWh</b><small>${v('fiyat')>0?f(sm.Ein/3.6e6*v('fiyat'),0)+' TL · ':''}${sm.yetersiz?'program tamamlanamıyor':saat(sm.t)}</small></div>`:'');
+
+  const E=(a,x)=>`<td>${a}</td><td class="v">${x}</td>`;
+  const ep=[E(s('sek')==='kare'?'EBAT (G × Y × D)':'EBAT (Ø × Y)',ebat()),E('TEL TOPLAM',`${f(topG*1000,0)} g + çıkış teli`),
+    E('FIRIN GÜCÜ (soğuk / etiket)',`${f(PcT,0)} W`),E('SARILACAK BORU ÇAPI',`${f(t.Dm,t.DmOto?1:0)} mm`),
+    E(`GÜÇ ${f(r.Tf,0)} °C'DE`,`${f(PhT,0)} W`),E('TOPLAM SİPİR SAYISI',f(y.sipir,0)),
+    E('FAZ AKIMI',`${f(Ic,2)} A`),E('BAĞLANTI',`${bagAd} · ${b.N} devre`),
+    E('TOPLAM TEL BOYU',`${f(topL,1)} m`),E('ISITMA BÖLGESİ',b.z>1?`${b.z} (üst / alt), ${b.z} termokupl`:'1, 1 termokupl'),
+    E('TEL ÇAPI',`${f(t.d,2)} mm · ${r.al.ad}`),E('ÇIKIŞ TELİ',`${2*b.N} × Ø${f(duS,1)} mm × ${f(cikL,0)} mm ≈ ${f(cikG,0)} g`)];
+  let oz='<table class="etiket">';for(let i=0;i<ep.length;i+=2)oz+='<tr>'+ep[i]+(ep[i+1]||'')+'</tr>';oz+='</table>';
+  $('ozet').innerHTML=oz;
+
+  $('sema').innerHTML=sema(r);
+  $('yer').innerHTML=yerSema(r);
+  const sira=yuzler().map(q=>q[0]),rs=[...y.rows].sort((a,c)=>sira.indexOf(a.id)-sira.indexOf(c.id)||a.no-c.no),grp=[];
+  rs.forEach(q=>{const l=grp[grp.length-1];if(l&&l.id===q.id&&l.c===q.c&&l.to===q.no-1){l.to=q.no;l.n++;}else grp.push({id:q.id,ad:q.ad,from:q.no,to:q.no,n:1,c:q.c,L:q.L,w:q.w,run:q.run});});
+  $('yerTab').innerHTML='<table><tr><th>Yüzey</th><th>Sıra</th><th>Devre</th><th style="text-align:right">Tel / sıra</th><th style="text-align:right">Sipir / sıra</th><th style="text-align:right">Sıra boyu</th></tr>'+
+    grp.map(q=>`<tr><td>${q.ad}</td><td>${q.from===q.to?q.from:q.from+'–'+q.to} (${q.n})</td><td><b style="color:${CR[(q.c-1)%CR.length]}">D${q.c}</b></td><td class="v">${f(q.L*100,0)} cm</td><td class="v">${Math.round(q.w)}</td><td class="v">${f(q.run,0)} mm</td></tr>`).join('')+'</table>'+
+    '<table style="margin-top:8px"><tr><th>Devre</th><th>Bölge</th><th>Klemens</th><th>Faz</th><th style="text-align:right">Sıra</th><th style="text-align:right">Tel boyu</th><th style="text-align:right">Sipir</th><th style="text-align:right">Sarım adımı</th></tr>'+
+    y.dev.map(c=>`<tr><td><b style="color:${CR[(c.no-1)%CR.length]}">D${c.no}</b></td><td>${b.z>1?(c.z?'alt':'üst'):'—'}</td><td>X${2*c.no-1}–X${2*c.no}</td><td>${fazAd(b,c.j)}</td><td class="v">${c.rows.length}</td><td class="v">${f(t.L,2)} m</td><td class="v">${c.sipir}</td><td class="v">${f(c.adim,1)} mm</td></tr>`).join('')+'</table>';
+
+  const row=(a,x,u)=>`<tr><td>${a}</td><td class="v">${x}</td><td>${u||''}</td></tr>`;
+  $('detay').innerHTML='<table>'+
+    row('Alaşım',r.al.ad)+row('Montaj',MON[r.mk].ad)+
+    row('Tel çapı (gerekli → seçilen)',`${f(t.dreq,2)} → ${f(t.d,2)}${s('cap')==='oto'?'':' (elle)'}`,'mm')+
+    row('Kesit alanı q = πd²/4',f(t.q,3),'mm²')+
+    row('Direnç / metre (20 °C)',f(t.Rm,4),'Ω/m')+
+    row('Devre başına tel uzunluğu',f(t.L,2),'m')+
+    row('Devre başına tel kütlesi · toplam',`${f(t.G,3)} · ${f(topG,2)}`,'kg')+
+    row('Soğuk direnç R20 · sıcak direnç',`${f(t.R20,3)} · ${f(t.RT,3)}`,'Ω')+
+    row('İzin verilen yüzey yükü'+(r.onoff?' (aç-kapa −%20)':'')+(r.kOm<1?` (hedef %${f(r.kOm*100,0)})`:''),f(t.psMax,2),'W/cm²')+
+    row('Gerçek yüzey yükü (sıcak)',f(t.ps,2),'W/cm²')+
+    row('Sarma borusu · spiral dış çapı · D/d',`${f(t.Dm,1)} · ${f(t.Dc,1)} · ${f(t.Dc/t.d,1)}`,'mm')+
+    row('Sarım (sipir) sayısı — devre başına · toplam',`${f(t.w,0)} · ${f(y.sipir,0)}`,'')+
+    row('Sarım adımı: en az · yerleşimde',`${f(t.sp,1)} · ${f(y.minAdim,1)}`,'mm')+
+    row('Duvar sırası · sıra aralığı',`${y.nw} · ${f(y.aralik,0)}`,'mm')+
+    row('Terminal (çıkış teli) çapı d_u = 0,4·∛I²',`${f(du,1)} → ${f(duS,1)}`,'mm')+
+    '</table>';
+
+  $('elek').innerHTML='<table>'+
+    row('Isıl hesap gücü (×1,2 emniyet)',f(r.g.Pa/1000,2),'kW')+
+    row('Kullanılan güç',`${f(r.P/1000,2)} (${r.soguk?'soğuk direnç':'sıcak direnç'})`,'kW')+
+    row(`Güç: soğuk fırında · ${f(r.Tf,0)} °C'de`,`${f(PcT/1000,2)} · ${f(PhT/1000,2)}`,'kW')+
+    row('Özgül güç',`${f(r.P/1000/r.g.hacim,3)} kW/L · ${f(pv,1)} kW/m³`,'')+
+    (ref?row('Piyasa referansı (aynı hacim)',`${f(ref.P,1)} kW · oran ${f(r.P/1000/ref.P,2)}`,''):'')+
+    row('Bağlantı · bölge · devre',`${BAGAD[b.b]} · ${b.z} · ${b.N}`,'')+
+    row('Devre gerilimi · gücü (sıcak)',`${f(b.U,1)} V · ${f(t.Ph/1000,2)} kW`,'')+
+    row('Devre akımı (sıcak)',f(t.I,2),'A')+
+    row('Hat akımı: soğuk (en yüksek) · sıcak',`${f(Ic,1)} · ${f(Ih,1)}`,'A')+
+    row('Ana sigorta önerisi (I_n ≥ I_B, mühendis onayı)',r.In,'A')+
+    row(r.onoff?'Kontaktör AC-1 anma akımı ≥':'SSR/tristör yük akımı (soğutma ve derating üreticiye göre)',f(Ic/b.z,1),'A')+
+    '</table>';
+
+  $('alt').innerHTML='<table><tr><th>Bağlantı</th><th>Bölge</th><th>Devre</th><th style="text-align:right">Tel Ø</th><th style="text-align:right">Uzunluk/devre</th><th style="text-align:right">Toplam kütle</th><th style="text-align:right">Sarım adımı</th><th>Not</th></tr>'+
+    r.sec.slice(0,8).map((c,i)=>`<tr class="${i===0?'sel':''}"><td>${BAGAD[c.b]}</td><td>${c.z}</td><td>${c.N}</td><td class="v">${f(c.t.d,2)} mm</td><td class="v">${f(c.t.L,1)} m</td><td class="v">${f(c.t.G*c.N,2)} kg</td><td class="v">${f(c.y.minAdim,1)} mm</td><td>${i===0?'<b>seçildi</b>':(c.neden.join(', ')||'uygun')}</td></tr>`).join('')+'</table>';
+}
+
+/* ---------- Fırın tipi ön ayarları ---------- */
+const DEF={ger:'400',bag:'oto',bol:'oto',kon:'ssr',rhes:'sicak',alas:'oto',mon:'oto',dev:'oto',cap:'oto',omur:'1',boru:'',Pman:'',sira:'',siraT:'',ySol:1,ySag:1,yArka:1,yKapak:1,yCevre:1,yTaban:0,yTavan:0};
+const TEMEL={sek:'kare',thK:'elle',tvAyni:1,tbAyni:1,elTip:'tel'};
+const ENDK=[['JM28',115],['JM23',65],['E1260',50]];
+/* Ön ayarlar yalnız başlangıç değeridir; pişirme programları genel örnek rampalardır (Hız °C/sa, Hedef °C, Bekleme dk) */
+const TIP={
+  lab:{W:230,D:240,H:170,Tf:1100,th:1,m:1,seb:'1f',yKapak:0,yTaban:1,kat:[['E1315',50],['E1260',75]],prg:[[0,1100,30]]},
+  atolye:{W:600,D:600,H:700,Tf:1250,th:8,m:100,seb:'3f',kat:[['JM26',115],['E1260',75]],prg:[[100,600,0],[150,1250,15]]},
+  endustri:{W:900,D:1000,H:900,Tf:1280,th:10,m:400,seb:'3f',yTaban:1,kat:ENDK,prg:[[60,600,0],[100,1280,60]]}
+};
+function advSay(){let n=0;for(const k in DEF){const e=$(k);if(!e)continue;if(e.type==='checkbox'?e.checked!==!!DEF[k]:String(e.value)!==String(DEF[k]))n++;}
+  $('advSay').textContent=n?n+' ayar elle':'';}
+function ileriSifirla(){for(const k in DEF){const e=$(k);if(!e)continue;if(e.type==='checkbox')e.checked=!!DEF[k];else e.value=DEF[k];}calis();}
+document.querySelectorAll('#tabs button').forEach(bt=>bt.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===bt));
+  document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x.id===bt.dataset.t));}));
+function katmanKur(cont,kat){$(cont).innerHTML='';kat.forEach(k=>katmanEkle(cont,k[0],k[1],k[2]));}
+function alanAyarla(p){for(const k in p){const e=$(k);if(!e||e.id==='dosya')continue;if(e.type==='checkbox')e.checked=!!p[k];else e.value=p[k];}}
+function tipUygula(){const p=Object.assign({},TEMEL,DEF,TIP[s('tip')]),kat=p.kat,prg=p.prg;delete p.kat;delete p.prg;
+  alanAyarla(p);katmanKur('katmanlar',kat);katmanKur('katTavan',[]);katmanKur('katTaban',[]);prgKur(prg);calis();}
+/* Görünüm: şekle, eleman tipine ve seçeneklere göre alanları göster/gizle */
+function gorunum(){
+  const sk=s('sek'),et=s('elTip');
+  $('lD').classList.toggle('hide',sk!=='kare');
+  $('lW').textContent=sk==='kare'?'İç genişlik (mm)':sk==='yuv'?'İç çap (mm)':'İç çap, düz kenarlar arası (mm)';
+  document.querySelectorAll('.kareY').forEach(e=>e.classList.toggle('hide',sk!=='kare'));
+  document.querySelectorAll('.yuvY').forEach(e=>e.classList.toggle('hide',sk==='kare'));
+  $('tvBlok').classList.toggle('hide',$('tvAyni').checked);$('tbBlok').classList.toggle('hide',$('tbAyni').checked);
+  $('grpMo').classList.toggle('hide',et!=='mosi2');$('grpSic').classList.toggle('hide',et!=='sic');
+  $('th').readOnly=s('thK')==='prg';$('th').style.background=s('thK')==='prg'?'#f1ede6':'';
+}
+/* "duvarla aynı" kaldırılınca liste boşsa duvar katmanları başlangıç olarak kopyalanır */
+[['tvAyni','katTavan'],['tbAyni','katTaban']].forEach(([c,l])=>$(c).addEventListener('change',()=>{
+  if(!$(c).checked&&!document.querySelector('#'+l+' .kat'))katmanKur(l,katmanVeri('katmanlar'));}));
+
+/* ---------- Proje kaydet / aç (JSON) ---------- */
+function projeVeri(){const a={};
+  document.querySelectorAll('.inputs input[id], .inputs select[id]').forEach(e=>{a[e.id]=e.type==='checkbox'?e.checked:e.value;});
+  return {program:'Fırın Teli Seçici',surum:2,tarih:new Date().toISOString().slice(0,10),alan:a,
+    katman:{duvar:katmanVeri('katmanlar'),tavan:katmanVeri('katTavan'),taban:katmanVeri('katTaban')},
+    pisirme:prgOku().map(x=>[x.r,x.T,x.h])};}
+function kaydet(){
+  const bl=new Blob([JSON.stringify(projeVeri(),null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(bl);a.download='firin_proje_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function projeYukle(d){
+  if(!d||d.program!=='Fırın Teli Seçici'||!d.alan)throw new Error('biçim');
+  alanAyarla(d.alan);
+  const K=d.katman||{};katmanKur('katmanlar',K.duvar||[]);katmanKur('katTavan',K.tavan||[]);katmanKur('katTaban',K.taban||[]);
+  prgKur(d.pisirme||[]);calis();}
+$('dosya').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();
+  rd.onload=()=>{try{projeYukle(JSON.parse(rd.result));}catch(err){alert('Dosya açılamadı: bu program ile kaydedilmiş bir proje dosyası (.json) seçin.');}e.target.value='';};
+  rd.readAsText(fl,'utf-8');});
+
+/* ---------- Doğrulama testleri ---------- */
+function testler(){
+  const T=[],add=(ad,bek,bul,tol)=>T.push([ad,bek,bul,Math.abs(bul-bek)<=tol*Math.abs(bek),tol]);
+  const AF=ALAS.AF;
+  // TV-1/2: Kanthal örneği — 20 kW, 220 V, Kanthal AF, Ct = 1,06, p = 4,0 W/cm², Ø5 mm, spiral D = 27,5 mm
+  const I1=20000/220;add('TV-1 akım I (A)',90.9,I1,0.002);
+  add('TV-1 gerekli çap d (mm)',4.98,telCap(I1,AF.rho,1.06,4.0),0.005);
+  const r1=telTasarim(20000,220,AF,'C',1000,{ct:1.06,ps:4.0,kOm:1,dFix:5.0,Dm:16.5});
+  add('TV-1 R20 (Ω)',2.28,r1.R20,0.005);add('TV-1 direnç/metre (Ω/m)',0.0708,r1.Rm,0.005);
+  add('TV-1 uzunluk ℓ (m)',32.2,r1.L,0.005);add('TV-1 gerçek yüzey yükü (W/cm²)',3.95,r1.ps,0.005);
+  add('TV-2 sarım sayısı w (D = 27,5 mm)',456,r1.w,0.006);add('TV-2 sıkı sarım boyu w·d (mm)',2280,r1.w*r1.d,0.006);
+  add('TV-3 gerekli çap d (mm), 175,4 A',6.74,telCap(175.4,AF.rho,1.06,6),0.005);
+  add('TV-3 Ø7 AF birim kütle (g/m)',274,AF.gam*Math.PI*49/4,0.01);
+  add('η(Ø5, A-1) = 24,674·d³/ρ (tablo 2127,07)',2127.07,24.674*125/ALAS.A1.rho,0.001);
+  // TV-4 Kanthal Super
+  add('TV-4 Te (14,4 W/cm², 1300 °C) [kalibrasyon noktası]',1525,teRad(14.4,1300,MO_EPS),0.007);
+  const rho4=ip(MO_RHO.T,MO_RHO.r,1525),I4=d=>{const Pm=14.4*Math.PI*(d/10)*100,Rm=rho4*4/(Math.PI*d*d);return Math.sqrt(Pm/Rm);};
+  add('TV-4 akım Ø6 (A)',156,I4(6),0.02);add('TV-4 akım Ø9 (A)',286,I4(9),0.02);
+  // TV-5/6/7 Globar
+  add('TV-5 tam güç gerilimi √(W·R) (V)',100,Math.sqrt(5000*2),0.001);
+  add('TV-5 maks. akım √(W/Rmin) (A)',54,Math.sqrt(5000/1.7),0.01);
+  add('TV-5 min. gerilim √(W·Rmin) (V)',92,Math.sqrt(5000*1.7),0.01);
+  add('TV-6 Te (1400 °C, 5 W/cm²)',1450,teRad(5,1400,SIC_EPS),0.01);
+  add('TV-6 Te (1100 °C, 6 W/cm²)',1200,teRad(6,1100,SIC_EPS),0.01);
+  add('TV-7 açma oranı (200 V, 4 Ω, 5 kW) (%)',50,5000/(200*200/4)*100,0.001);
+  // G: geometri — kabuk hacimleri toplamı tam hacim farkına eşit olmalı
+  const t=0.2,Hh=0.6;
+  const cy={plan:o=>Math.PI*(0.25+o)**2,yan:o=>Math.PI*(0.5+2*o)*(Hh+2*o)};
+  add('G-1 silindir kabuk hacmi (m³)',Math.PI*0.45**2*(Hh+2*t)-Math.PI*0.25**2*Hh,kabukV(cy.yan,0,t)+2*kabukV(cy.plan,0,t),1e-9);
+  const F=0.5,a8=F*(Math.SQRT2-1);
+  add('G-2 sekizgen alanı 2(1+√2)a² (m²)',2*(1+Math.SQRT2)*a8*a8,C8*F*F,1e-9);
+  add('G-3 sekizgen çevre 8a (m)',8*a8,4*C8*F,1e-9);
+  // S: zamana bağlı benzetim
+  const sabit={key:'OZEL',ad:'test',t:0.5,kT:[0,1],k:[0.3,0.3],r:800,c:1.0,Tmax:9999,kay:'us'};
+  const g1={grp:[kararliGrup({A:()=>1,L:[Object.assign({},sabit)]},1020)]};
+  const s1=simule(g1,1020,0,[{r:0,T:1020,h:120}],()=>1e9),al=0.3/(800*1000);
+  add('S-1 yarı sonsuz duvar, 2 sa sabit yüzey: emilen enerji (MJ/m²) — analitik 2kΔT√(t/πα)',2*0.3*1000*Math.sqrt(s1.t/(Math.PI*al))/1e6,s1.Ein/1e6,0.03);
+  const Gk=n=>({A:o=>2*((0.6+2*o)*(0.6+2*o)+2*(0.6+2*o)*(0.7+2*o)),L:[Object.assign({},MAT.JM26,{key:'JM26',t:0.115}),Object.assign({},MAT.E1260,{key:'E1260',t:0.075})]});
+  const g2={grp:[kararliGrup(Gk(),1250)]};
+  const s2=simule(g2,1250,0,[{r:0,T:1250,h:150*60}],()=>1e9);
+  add('S-2 uzun bekleme sonunda dışa ısı akışı = kararlı rejim kaybı (kW)',g2.grp[0].Q/1000,s2.qOut/1000,0.03);
+  const g3={grp:[kararliGrup(Gk(),1250)]};
+  const s3=simule(g3,1250,100,[{r:150,T:1250,h:30}],()=>30000);
+  add('S-3 enerji korunumu: çekilen = ürün + astar + kayıp (kWh)',(s3.Esarj+s3.Ed+s3.Eloss)/3.6e6,s3.Ein/3.6e6,0.002);
+  const gec=T.filter(x=>x[3]).length;
+  $('testler').innerHTML=`<p><b class="${gec===T.length?'pass':'fail'}">${gec} / ${T.length} test geçti.</b> TV: Kanthal, Kanthal Super ve Globar el kitaplarındaki çözümlü örnekler · G: geometri · S: zamana bağlı ısıl benzetim.</p>`+
+    `<table><tr><th>Test</th><th style="text-align:right">Beklenen</th><th style="text-align:right">Program</th><th style="text-align:right">Tolerans</th><th>Sonuç</th></tr>`+
+    T.map(x=>`<tr><td>${x[0]}</td><td class="v">${f(x[1],3)}</td><td class="v">${f(x[2],3)}</td><td class="v">±${f(x[4]*100,x[4]<0.001?4:1)} %</td><td class="${x[3]?'pass':'fail'}">${x[3]?'GEÇTİ':'KALDI'}</td></tr>`).join('')+'</table>';
+  $('testD').querySelector('summary').textContent=`Program doğrulama testleri (${gec} / ${T.length} geçti)`;
+  return {gec,top:T.length};
+}
+
+$('cap').innerHTML='<option value="oto">Otomatik seç</option>'+STD.map(x=>`<option value="${x}">${f(x,2)}</option>`).join('');
+$('tip').addEventListener('change',tipUygula);
+document.body.insertAdjacentHTML('beforeend','<datalist id="kalinlar">'+KALIN.map(x=>`<option value="${x}">`).join('')+'</datalist>');
+document.addEventListener('input',e=>{if(e.target.id!=='dosya')calis();});
+document.addEventListener('change',e=>{if(e.target.id!=='tip'&&e.target.id!=='dosya')calis();});
+tipUygula();testler();</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
